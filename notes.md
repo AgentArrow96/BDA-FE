@@ -5393,3 +5393,6574 @@ That last point directly matches page 2's argument about **actionable intelligen
 
 
 </details>
+
+
+
+<details>
+<summary><strong>Topic 4 — Data Visualization</strong></summary>
+Absolutely. Topic 4 is less about memorizing chart names and more about developing one central skill:
+
+> **Given a question and some data, choose a visual that makes the answer obvious.**
+
+That is the logic running through the chapter.
+
+Topics 1–3 were roughly:
+
+> **Big Data → challenges → modelling/analysis**
+
+Topic 4 asks:
+
+> **Once we have information, how do we communicate it so a human can understand it quickly and make a decision?**
+
+I’ll use the lecture as the source of truth while translating it into intuitive reasoning and **subjective-exam answers**. 
+
+## 1. The entire chapter in one story
+
+Imagine a company gives its manager this:
+
+```text
+Jan revenue = RM1,831,293
+Feb revenue = RM1,911,203
+Mar revenue = RM2,104,834
+Apr revenue = RM1,723,443
+...
+```
+
+Technically, the information is there.
+
+But the manager has to mentally process every number.
+
+Now show:
+
+```text
+Revenue
+ ^
+ |             /\
+ |      ______/  \
+ | ____/          \____
+ +----------------------> Time
+```
+
+Immediately you can see:
+
+* the trend,
+* the peak,
+* the decline.
+
+That's what visualization does.
+
+But now suppose the question is:
+
+> "Which product sells the most?"
+
+A line chart isn't necessarily the best choice.
+
+A **bar chart** probably is.
+
+And if the question is:
+
+> "Where are sales highest?"
+
+Now perhaps a **map** makes sense.
+
+So the central rule of this entire topic is:
+
+> **Don't start by asking "Which chart looks nice?"**
+
+Start with:
+
+> **"What am I trying to show?"**
+
+That idea appears repeatedly in the lecture, especially pages 28 and 39–49. 
+
+---
+
+# PART 1 — NATURE OF DATA
+
+## 2. Data → Information → Knowledge → Insight
+
+This connects directly back to Topic 1.
+
+The lecture again presents:
+
+> **Data → Information → Knowledge → Insight**
+
+and emphasizes that data quality and integrity are critical to analytics. 
+
+### Intuitively
+
+Suppose you have:
+
+```text
+92
+86
+74
+68
+```
+
+That's merely **data**.
+
+Now add context:
+
+> These are monthly customer-satisfaction scores.
+
+That's **information**.
+
+Then recognize:
+
+> Satisfaction has been steadily decreasing.
+
+That's **knowledge**.
+
+Then decide:
+
+> Investigate service complaints immediately.
+
+That's **insight leading to action**.
+
+Visualization helps enormously in the middle because humans understand patterns far more quickly visually than by staring at tables of raw values.
+
+---
+
+# 3. Types of data in this chapter
+
+Page 5 divides data into broad groups.
+
+## Unstructured data
+
+Examples shown include:
+
+* textual data,
+* XML/JSON,
+* multimedia,
+* images,
+* audio,
+* video.
+
+## Structured data
+
+Structured data is divided into:
+
+### Categorical
+
+* Nominal
+* Ordinal
+
+### Numerical
+
+* Interval
+* Ratio 
+
+For this chapter, understanding these levels helps because **different data types suit different visualizations**.
+
+---
+
+# 4. Nominal data
+
+Nominal data consists of categories with **no natural ranking**.
+
+Examples:
+
+* gender category,
+* country,
+* product type,
+* department,
+* blood group.
+
+There's no meaningful statement like:
+
+> Malaysia > Singapore
+
+merely because they are category labels.
+
+### Good visual candidates
+
+Often:
+
+* bar chart,
+* column chart,
+* pie/donut when showing simple composition.
+
+---
+
+# 5. Ordinal data
+
+Ordinal data has categories with a meaningful order.
+
+Example:
+
+> Poor → Fair → Good → Excellent
+
+or:
+
+> Low → Medium → High
+
+The categories can be ranked, although the numerical distance between them isn't necessarily equal.
+
+---
+
+# 6. Interval data
+
+Interval data has meaningful equal differences but no true zero.
+
+A classic example is temperature in °C.
+
+The difference between:
+
+> 20°C and 30°C
+
+is meaningful.
+
+But:
+
+> 40°C is twice as hot as 20°C
+
+is not mathematically valid in the same way it would be for ratio data.
+
+---
+
+# 7. Ratio data
+
+Ratio data has:
+
+* equal intervals,
+* meaningful true zero.
+
+Examples:
+
+* sales revenue,
+* weight,
+* distance,
+* number of customers.
+
+RM0 genuinely represents:
+
+> no revenue.
+
+Therefore ratios such as:
+
+> RM200 is twice RM100
+
+make sense.
+
+---
+
+# PART 2 — WHAT GOOD VISUALIZATION IS TRYING TO DO
+
+Page 6 gives perhaps one of the most useful sequences in the entire deck:
+
+> **Understand the context → Choose an effective visual → Eliminate clutter → Focus attention → Tell a story** 
+
+This is worth understanding as a process.
+
+---
+
+# 8. Understand the context
+
+Before making a chart, ask:
+
+* Who is the audience?
+* What decision are they making?
+* What question needs answering?
+* What data matters?
+* What should they notice?
+
+### Example
+
+Suppose revenue declined.
+
+For the CEO:
+
+> "Revenue declined 18% because Product A collapsed."
+
+may be the important message.
+
+For the regional sales manager:
+
+> "Which regions and products caused the decline?"
+
+may be the important question.
+
+Same dataset.
+
+Different audience.
+
+Potentially different visualization.
+
+---
+
+# 9. Choose an effective visual
+
+Match the visual to the question.
+
+For example:
+
+> Compare categories → Bar chart
+
+> Trend over time → Line chart
+
+> Part-to-whole → Pie/donut or other composition chart
+
+> Correlation → Scatterplot
+
+> Geographic pattern → Map
+
+> Distribution → Histogram/boxplot
+
+Choosing the wrong chart makes the viewer work unnecessarily hard.
+
+---
+
+# 10. Eliminate clutter
+
+A visualization is not improved simply because you've added:
+
+* twelve colors,
+* shadows,
+* 3D effects,
+* giant legends,
+* excessive gridlines,
+* decorative icons,
+* background patterns,
+* random clip art.
+
+The viewer's attention is limited.
+
+Every unnecessary element competes with the actual data.
+
+So:
+
+> **If something doesn't help communicate the message, question why it is there.**
+
+---
+
+# 11. Focus attention
+
+Important data should visually stand out.
+
+For example, suppose 10 regions have similar revenue except Sabah, which falls dramatically.
+
+Instead of giving every bar an equally loud color, the visualization can emphasize the abnormal region.
+
+The purpose is:
+
+> make the viewer notice the important point quickly.
+
+---
+
+# 12. Tell a story
+
+The visualization should lead the viewer toward meaning.
+
+Not literally:
+
+> "Once upon a time, Revenue went to the forest..."
+
+Rather:
+
+> **Context → finding → implication**
+
+For example:
+
+> Sales were stable from January to June → declined sharply in July → mainly because the northern region lost a major customer.
+
+That's a data story.
+
+---
+
+# PART 3 — HISTORY OF DATA VISUALIZATION
+
+The deck spends many slides on history.
+
+For subjective preparation, don't drown yourself trying to memorize every date and historical paragraph. Understand the **evolution**.
+
+---
+
+# 13. Early visualization
+
+Before modern statistical charts, humans used:
+
+* maps,
+* geometric diagrams,
+* astronomical diagrams,
+* navigation systems.
+
+The lecture notes ancient uses of coordinates and early mapping as precursors to visualization. 
+
+---
+
+# 14. 1644 — Van Langren
+
+The lecture identifies Michael Florent Van Langren's 1644 display of estimates of longitude between Toledo and Rome as an early statistical visualization.
+
+The important conceptual leap:
+
+> instead of leaving multiple numerical estimates in a table, place them visually on a scale.
+
+Now differences and disagreement can be seen.
+
+---
+
+# 15. William Playfair
+
+This is one historical name I'd remember.
+
+The lecture credits William Playfair with important development/use of familiar statistical graphics including:
+
+* line charts,
+* bar charts,
+* circle charts,
+* pie charts. 
+
+His work showed things such as:
+
+* prices,
+* wages,
+* time,
+* rulers.
+
+### Exam significance
+
+Playfair helped move visualization toward the types of statistical charts we still use.
+
+---
+
+# 16. 1800–1850 — Modern graphics
+
+The lecture describes major development of:
+
+* bar charts,
+* pie charts,
+* histograms,
+* line charts,
+* time-series charts,
+* contour plots,
+* scatterplots,
+* thematic maps.
+
+This is where statistical visualization begins looking much more familiar.
+
+---
+
+# 17. John Snow and cholera maps
+
+The lecture references famous cholera mapping.
+
+The important concept isn't merely:
+
+> "There was a map."
+
+It's:
+
+> **Geographic visualization can reveal spatial patterns that are difficult to detect in tables.**
+
+Location becomes part of the analysis.
+
+---
+
+# 18. Charles Minard
+
+Another historical example worth knowing.
+
+Minard developed powerful flow-type visualizations.
+
+The lecture discusses his maps showing movement, transportation and volume, including the famous Napoleon campaign visualization. 
+
+The key lesson:
+
+> A good visualization can encode multiple dimensions simultaneously.
+
+For example:
+
+* location,
+* direction,
+* magnitude,
+* time,
+* temperature.
+
+---
+
+# 19. 1950–1975 — Rebirth of visualization
+
+The lecture identifies a revival driven partly by:
+
+### John Tukey
+
+Associated with:
+
+> **Exploratory Data Analysis (EDA)**
+
+and simple effective graphical displays.
+
+### Jacques Bertin
+
+Worked on organizing visual/perceptual elements systematically.
+
+### Computers
+
+Programming and increasing computing capacity enabled more graphics to be created and explored. 
+
+---
+
+# 20. 1975–present
+
+Visualization becomes:
+
+* interactive,
+* dynamic,
+* high-dimensional,
+* computer-based,
+* multidisciplinary.
+
+The lecture points toward:
+
+* interactive systems,
+* direct manipulation,
+* high-dimensional methods,
+* categorical graphics,
+* improved understanding of human perception. 
+
+### The historical story in one line
+
+> **Maps and diagrams → statistical graphics → modern statistical visualization → computer-based interactive visualization**
+
+That's enough to structure a decent history answer.
+
+---
+
+# PART 4 — WHAT IS DATA VISUALIZATION?
+
+## 21. Definition
+
+The lecture describes data visualization, or information visualization, as:
+
+> the use of visual representations to **explore, make sense of and communicate data**. 
+
+Three purposes:
+
+### Explore
+
+> What's in the data?
+
+### Make sense
+
+> What does it mean?
+
+### Communicate
+
+> How can another person understand the finding?
+
+---
+
+# 22. Important nuance: information, not merely raw data
+
+Page 25 makes an important distinction:
+
+> What is portrayed in visualizations is **information**, involving aggregation, summarization and contextualization, rather than merely raw data. 
+
+### Example
+
+Raw data:
+
+> 2 million individual transactions.
+
+Visualization:
+
+> Monthly revenue by region.
+
+We've:
+
+* grouped,
+* aggregated,
+* contextualized
+
+the raw records.
+
+So visualization helps convert:
+
+> **raw data → meaningful information**
+
+---
+
+# PART 5 — INFORMATION VISUALIZATION VS VISUAL ANALYTICS
+
+This is highly examinable because the lecture explicitly contrasts them.
+
+## 23. Information Visualization
+
+According to page 26, information visualization answers:
+
+> **What happened?**
+
+> **What is happening?**
+
+It is closely connected to **Business Intelligence**, such as:
+
+* routine reports,
+* scorecards,
+* dashboards. 
+
+---
+
+# 24. Visual Analytics
+
+The lecture describes visual analytics as combining:
+
+> **visualization + predictive analytics**
+
+and associates it with questions such as:
+
+> **Why is it happening?**
+
+> **What is more likely to happen?**
+
+Examples include:
+
+* forecasting,
+* segmentation,
+* correlation analysis. 
+
+---
+
+# Information Visualization vs Visual Analytics
+
+| Information Visualization       | Visual Analytics                                |
+| ------------------------------- | ----------------------------------------------- |
+| What happened?                  | Why did it happen?                              |
+| What is happening?              | What may happen?                                |
+| More closely associated with BI | More closely associated with business analytics |
+| Reports                         | Forecasting                                     |
+| Scorecards                      | Segmentation                                    |
+| Dashboards                      | Correlation analysis                            |
+
+### Memory
+
+> **Visualization = see what is going on.**
+
+> **Visual analytics = use visualization together with deeper analytics to understand/predict it.**
+
+---
+
+# PART 6 — THE MOST IMPORTANT EXAM SKILL: CHART SELECTION
+
+Page 28 identifies several **focus intentions**:
+
+1. Compare data
+2. Identify relationships in data
+3. Track data over time
+4. Evaluate performance
+5. Visualize geographical data
+6. Analyze data distribution
+7. Understand financial data 
+
+This is far more useful than memorizing charts alphabetically.
+
+In an exam:
+
+> **Question first → chart second.**
+
+---
+
+# PART 7 — COMPARE DATA
+
+## 25. Question
+
+> Which category is larger/smaller?
+
+Useful charts from the lecture:
+
+* Bar chart
+* Column chart
+* Stacked chart
+* 100% stacked chart
+* Radar chart for cyclic comparison 
+
+---
+
+# 26. Bar chart
+
+Probably your safest general comparison chart.
+
+Example:
+
+| Product | Revenue |
+| ------- | ------: |
+| A       |   RM50k |
+| B       |   RM30k |
+| C       |   RM80k |
+
+A bar chart lets the viewer compare lengths quickly.
+
+### Best when
+
+> comparing quantitative values across categories.
+
+---
+
+# 27. Column chart
+
+Essentially vertical bars.
+
+Useful for category comparison as well.
+
+### Bar vs column
+
+Conceptually very similar.
+
+Horizontal bars can be particularly useful when category labels are long.
+
+---
+
+# 28. Stacked chart
+
+Use when you need:
+
+> comparison + composition.
+
+Example:
+
+Total sales by region, separated into:
+
+* Product A,
+* Product B,
+* Product C.
+
+Now you can see both:
+
+* overall size,
+* component contribution.
+
+---
+
+# 29. 100% stacked chart
+
+Focuses on:
+
+> composition as percentages.
+
+Every bar becomes 100%.
+
+You sacrifice easy comparison of absolute totals in exchange for easier comparison of proportions.
+
+---
+
+# PART 8 — COMPOSITION / PART-TO-WHOLE
+
+Page 32 calls this section **"Relationship in data"**, but the actual content specifically discusses **composition and part-to-whole relationships**.
+
+Useful charts listed are:
+
+* Pie
+* Donut
+* Pyramid
+* Treemap
+* Funnel 
+
+Don't confuse this with statistical correlation; the deck later treats correlation separately on page 48.
+
+---
+
+# 30. Pie chart
+
+Use for:
+
+> simple percentage composition.
+
+Example:
+
+Market share:
+
+* A = 60%
+* B = 25%
+* C = 15%
+
+### What it answers
+
+> "How is the whole divided?"
+
+---
+
+# 31. Donut chart
+
+Conceptually similar to a pie chart.
+
+The centre can sometimes be used to display:
+
+* a total,
+* a label.
+
+---
+
+# 32. Treemap
+
+Useful for:
+
+> complex hierarchical composition.
+
+Rectangles represent quantities through area.
+
+Example:
+
+```text
+Electronics
+ ├─ Phones
+ ├─ Laptops
+ └─ Accessories
+
+Fashion
+ ├─ Men
+ └─ Women
+```
+
+A treemap can show hierarchy + relative magnitude.
+
+---
+
+# 33. Funnel chart
+
+Useful for:
+
+> sequential process stages.
+
+Example:
+
+```text
+Website visitors     100,000
+         ↓
+Product views         50,000
+         ↓
+Cart                   8,000
+         ↓
+Checkout               4,000
+         ↓
+Purchase               3,000
+```
+
+It helps reveal:
+
+> where large drop-offs occur.
+
+---
+
+# PART 9 — TRACK DATA OVER TIME
+
+## 34. Question
+
+> How does something change through time?
+
+Useful charts from the lecture:
+
+* line chart,
+* spline chart,
+* area chart,
+* stock chart,
+* candlestick/OHLC,
+* sparkline. 
+
+---
+
+# 35. Line chart
+
+Your default for trends over time.
+
+Excellent for showing:
+
+* trends,
+* peaks,
+* declines,
+* fluctuations.
+
+Example:
+
+> Monthly revenue from January to December.
+
+### Memory
+
+> **Time + continuous trend → line chart.**
+
+---
+
+# 36. Area chart
+
+Similar to a line chart, but area underneath is filled.
+
+The lecture suggests it as another option, including for cumulative data.
+
+---
+
+# 37. Sparkline
+
+A tiny trend chart without full axes.
+
+Useful when you want many miniature trends in a dashboard.
+
+Example:
+
+| Branch | Sales |
+| ------ | ----- |
+| KL     | ▁▂▃▅▇ |
+| JB     | ▇▆▄▃▂ |
+| Penang | ▂▃▂▅▆ |
+
+You get the shape quickly without consuming much space.
+
+---
+
+# 38. Candlestick / OHLC
+
+Used particularly for financial/time-series data where each period contains multiple values.
+
+For example:
+
+* Open
+* High
+* Low
+* Close
+
+So you aren't merely asking:
+
+> "What was the price?"
+
+You're showing:
+
+> "What range and movement occurred within this period?"
+
+---
+
+# Important distinction: Line chart vs Timeline
+
+Page 42 includes both **line graph** and **timeline** under time-related visualizations.
+
+They are not the same.
+
+### Line chart
+
+Shows:
+
+> **numeric values changing over time**
+
+Example:
+
+Revenue each month.
+
+### Timeline
+
+Shows:
+
+> **events arranged chronologically**
+
+Example:
+
+```text
+Jan             Mar             Jun
+ |               |               |
+Project starts   Prototype       Launch
+```
+
+If the exam asks about an ordered sequence of events rather than numerical trends, a timeline may be more appropriate.
+
+---
+
+# PART 10 — PERFORMANCE EVALUATION
+
+## 39. Question
+
+> Are we meeting the target?
+
+Useful charts:
+
+* Circular gauge
+* Linear gauge
+* Bullet chart 
+
+---
+
+# 40. Circular gauge
+
+Think:
+
+> speedometer.
+
+Shows current value relative to a scale.
+
+Example:
+
+> Utilization = 72%
+
+---
+
+# 41. Linear gauge
+
+Same basic purpose, represented along a straight scale.
+
+Example:
+
+> Temperature or tank level.
+
+---
+
+# 42. Bullet chart
+
+This deserves attention.
+
+Used to compare:
+
+> **actual performance vs target/reference**
+
+Example:
+
+```text
+Target        100
+              |
+Actual    █████████ 82
+```
+
+The lecture explicitly describes the bullet chart as a more space-efficient visualization on a linear scale.
+
+That makes it especially suitable for dashboards.
+
+---
+
+# PART 11 — PROJECT DATA
+
+## 43. Gantt chart
+
+Used to:
+
+> show project activities across a schedule.
+
+Example:
+
+```text
+Task A  █████
+Task B     ███████
+Task C          ███
+       Jan Feb Mar Apr
+```
+
+Useful for:
+
+* start/end times,
+* overlaps,
+* planned progress.
+
+---
+
+# 44. Resource chart
+
+Used to review:
+
+> resource occupancy.
+
+Example:
+
+* servers,
+* employees,
+* machines.
+
+The lecture places both under examining project data. 
+
+---
+
+# PART 12 — GEOGRAPHICAL DATA
+
+## 45. Main question
+
+> Does location matter?
+
+The lecture lists:
+
+* Choropleth map
+* Dot map
+* Bubble map
+* Connector map
+* Flow map 
+
+---
+
+# 46. Choropleth map
+
+Geographic areas are shaded according to values/categories.
+
+Example:
+
+> Unemployment rate by Malaysian state.
+
+The map lets you immediately identify:
+
+> spatial differences across areas.
+
+---
+
+# 47. Dot map
+
+Displays specific locations.
+
+Example:
+
+> Locations of retail stores.
+
+Useful for:
+
+> spatial distribution.
+
+---
+
+# 48. Bubble map
+
+Adds a magnitude variable through bubble size.
+
+Example:
+
+> Each city = a bubble
+> Bubble size = sales revenue.
+
+So location + magnitude appear simultaneously.
+
+---
+
+# 49. Connector map
+
+Shows:
+
+> geographic connections.
+
+Example:
+
+* airline routes,
+* supply-chain links.
+
+---
+
+# 50. Flow map
+
+Adds a strong idea of:
+
+> movement + direction.
+
+Example:
+
+> exports from Malaysia to trading partners.
+
+If the amount is encoded by line width, it can also communicate magnitude.
+
+---
+
+# PART 13 — DISTRIBUTION AND CORRELATION
+
+## 51. Scatterplot
+
+One of the most important statistical charts.
+
+The lecture describes it as useful for:
+
+> distribution and correlation between two variables. 
+
+Example:
+
+```text
+Hours studied → Exam score
+```
+
+If points generally rise:
+
+> positive relationship.
+
+If they fall:
+
+> negative relationship.
+
+If they're everywhere:
+
+> weak/no clear relationship.
+
+---
+
+# 52. Bubble chart
+
+Extends a scatterplot with another variable.
+
+Example:
+
+X-axis:
+
+> Advertising expenditure.
+
+Y-axis:
+
+> Sales.
+
+Bubble size:
+
+> Market size.
+
+Now you're showing three dimensions.
+
+---
+
+# 53. Box-and-whisker chart
+
+Useful for looking at:
+
+* median,
+* main distribution range,
+* spread.
+
+Especially useful when comparing distributions between groups.
+
+---
+
+# 54. Heatmap
+
+The lecture describes heatmaps as:
+
+> colored matrix-based views of multiple subcategories.
+
+Page 48 also includes heatmaps under correlation methods.
+
+A correlation heatmap may look like:
+
+|        | Age | Income | Spend |
+| ------ | --- | ------ | ----- |
+| Age    | 1   | .3     | .1    |
+| Income | .3  | 1      | .8    |
+| Spend  | .1  | .8     | 1     |
+
+Color intensity represents the strength/value.
+
+### Intuition
+
+Instead of reading dozens of numbers:
+
+> strong relationships visually "pop out."
+
+---
+
+# PART 14 — FINANCIAL DATA
+
+## 55. Waterfall chart
+
+This is the financial chart the lecture explains most deeply.
+
+Also called:
+
+* Flying Bricks Chart,
+* Bridge Chart. 
+
+It shows:
+
+> how an initial value becomes a final value through sequential positive and negative changes.
+
+---
+
+## Example
+
+Start profit:
+
+> RM100,000
+
+Changes:
+
+```text
+Initial profit       RM100k
++ New customers       +30k
+- Marketing           -10k
+- Operating cost      -25k
++ Efficiency gain     +15k
+---------------------------
+Final profit          RM110k
+```
+
+A waterfall visually shows each step.
+
+### The lecture identifies three possible states
+
+* Increase
+* Decrease
+* Total/subtotal
+
+The first and last columns commonly represent totals.
+
+---
+
+# PART 15 — THE BIG CHART-SELECTION GUIDE
+
+Pages 40–49 are basically a chart catalogue.
+
+Do **not** try to memorize every obscure graph. That would be a fairly heroic waste of revision time.
+
+Instead remember the **families**.
+
+| Intent        | Think                      |
+| ------------- | -------------------------- |
+| Distribution  | Histogram, boxplot         |
+| Comparison    | Bar/column                 |
+| Time          | Line                       |
+| Proportion    | Pie, treemap               |
+| Geography     | Maps                       |
+| Connection    | Network diagrams           |
+| Finance       | Candlestick, waterfall     |
+| Hierarchy     | Tree/treemap               |
+| Part-to-whole | Pie, donut, 100% stacked   |
+| Flow          | Sankey/flow map            |
+| Range         | Range chart                |
+| Correlation   | Scatterplot, heatmap       |
+| Multivariable | Radar/parallel coordinates |
+| Uncertainty   | Error bars                 |
+| Change        | Slopegraph                 |
+
+The exam reasoning should be:
+
+> **What relationship do I need to communicate?**
+
+Then select the chart.
+
+---
+
+# PART 16 — SOME HIGH-VALUE CHART DISTINCTIONS
+
+## 56. Bar vs Line vs Pie
+
+Extremely likely subjective material because the self-study question explicitly asks it on page 61. 
+
+### Bar chart
+
+Use when:
+
+> comparing categories.
+
+Example:
+
+> Sales by product.
+
+### Line chart
+
+Use when:
+
+> showing change/trend over time.
+
+Example:
+
+> Monthly sales.
+
+### Pie chart
+
+Use when:
+
+> showing simple part-to-whole composition.
+
+Example:
+
+> Market share.
+
+### Easy memory
+
+> **BAR = compare**
+
+> **LINE = time**
+
+> **PIE = parts of whole**
+
+---
+
+# PART 17 — WHY SO MANY CHARTS?
+
+Another self-study question.
+
+Because different questions require different visual encodings.
+
+Suppose you have the exact same sales dataset.
+
+You could ask:
+
+> Which product sells most?
+
+→ Bar chart.
+
+> How have sales changed monthly?
+
+→ Line chart.
+
+> What percentage comes from each region?
+
+→ Pie/100% stacked/treemap.
+
+> Where are sales occurring?
+
+→ Map.
+
+> Is advertising associated with sales?
+
+→ Scatterplot.
+
+Same dataset.
+
+Five different questions.
+
+Five different visual needs.
+
+Therefore:
+
+> There is no universally "best chart."
+
+There is only:
+
+> **best chart for the intended question/context.**
+
+---
+
+# PART 18 — DASHBOARDS
+
+## 57. What is the purpose of a dashboard?
+
+A dashboard combines visual elements such as:
+
+* charts,
+* performance bars,
+* sparklines,
+* gauges,
+* meters,
+* stoplights,
+* maps
+
+to show important information and exceptions quickly. 
+
+The lecture's idea is:
+
+> decision makers should be able to obtain a large amount of useful information **at a glance**.
+
+---
+
+# 58. Dashboard ≠ pile of charts
+
+Putting 17 charts on one page does not automatically produce a useful dashboard.
+
+A dashboard should help answer:
+
+> What needs my attention?
+
+> Why?
+
+> What should I do?
+
+That's why the lecture gives three layers.
+
+---
+
+# 59. Three dashboard information layers
+
+## Layer 1 — Monitoring
+
+> "What is happening?"
+
+Uses:
+
+> graphical, abstracted data for KPIs.
+
+Example:
+
+```text
+Revenue       RM2.1M ✓
+Churn          11%  ⚠
+Availability   99%  ✓
+```
+
+---
+
+## Layer 2 — Analysis
+
+> "Why is it happening?"
+
+Uses summarized dimensional data to investigate root causes.
+
+Example:
+
+Churn is high.
+
+Break it down by:
+
+* region,
+* product,
+* customer segment.
+
+---
+
+## Layer 3 — Management
+
+> "What action should we take?"
+
+Uses detailed operational data.
+
+Example:
+
+The dashboard identifies:
+
+> 300 high-value customers who recently made complaints.
+
+Management can act.
+
+---
+
+# Memory
+
+> **Monitoring = What?**
+
+> **Analysis = Why?**
+
+> **Management = What action?**
+
+That closely resembles the analytics progression we've already learned.
+
+---
+
+# PART 19 — DATA READINESS FOR DASHBOARDS
+
+Page 53 gives **ten** issues that determine whether data is ready for analytics/dashboard use. 
+
+These are very examinable because they lend themselves beautifully to "discuss" questions.
+
+---
+
+# 60. Data source reliability
+
+Can we trust the source and the way data moves from source to destination?
+
+Avoid:
+
+* mishandling,
+* distortion,
+* transformation errors.
+
+---
+
+# 61. Data content accuracy
+
+Is it:
+
+> the correct data for the task?
+
+If the source contains wrong values, an attractive dashboard merely displays the error more professionally.
+
+---
+
+# 62. Data accessibility
+
+Can users obtain the data when necessary?
+
+Great data trapped somewhere inaccessible is not especially useful.
+
+---
+
+# 63. Data security and privacy
+
+Only people with:
+
+* authority,
+* legitimate need
+
+should access the information.
+
+Connect this directly to Topic 2.
+
+---
+
+# 64. Data richness
+
+Do we have enough relevant variables/dimensions to understand the problem?
+
+Example:
+
+Trying to analyze employee turnover with only:
+
+> Name + employee ID
+
+would be rather ambitious.
+
+Useful attributes might include:
+
+* tenure,
+* department,
+* role,
+* salary range,
+* performance,
+* resignation reason.
+
+---
+
+# 65. Data consistency
+
+Data from different sources referring to the same subject should be compatible.
+
+Example:
+
+System A:
+
+> Malaysia
+
+System B:
+
+> MY
+
+System C:
+
+> MYS
+
+If integration isn't handled properly, you can accidentally create three countries where only one exists.
+
+---
+
+# 66. Data currency / timeliness
+
+Is the data current enough for the decision?
+
+A real-time operations dashboard using data from six months ago would be mostly decorative.
+
+---
+
+# 67. Data granularity
+
+Is the data detailed enough?
+
+Suppose you need:
+
+> hourly demand.
+
+But all you have is:
+
+> yearly totals.
+
+You cannot magically reconstruct the missing detail.
+
+---
+
+# 68. Data validity
+
+Are values within acceptable ranges?
+
+Example:
+
+Age:
+
+> -42 years old
+
+probably fails validity.
+
+---
+
+# 69. Data relevancy
+
+Are the variables actually relevant to the study?
+
+Collecting more columns doesn't automatically improve analysis.
+
+This connects back to Topic 3:
+
+> useful modelling should be driven by the business problem.
+
+---
+
+# 10 readiness dimensions — quick memory
+
+You could group them mentally as:
+
+### Can I trust it?
+
+* source reliability
+* accuracy
+* consistency
+* validity
+
+### Can I use it?
+
+* accessibility
+* granularity
+* richness
+* relevancy
+
+### Is it appropriate now and safely managed?
+
+* currency/timeliness
+* security/privacy
+
+Much easier than memorizing ten isolated labels.
+
+---
+
+# PART 20 — DASHBOARD BEST PRACTICES
+
+Page 55 gives seven practices. 
+
+1. Benchmark KPIs with industry standards.
+2. Add contextual metadata.
+3. Prioritize alerts/exceptions.
+4. Include business-user comments.
+5. Present information at different levels.
+6. Choose appropriate visuals using design principles.
+7. Provide guided analytics.
+
+Let's make them intuitive.
+
+---
+
+# 70. Benchmark KPIs
+
+A number needs context.
+
+Suppose:
+
+> Defect rate = 4%.
+
+Good or bad?
+
+Without a benchmark:
+
+> nobody knows.
+
+If industry average is 8%:
+
+> great.
+
+If industry average is 1%:
+
+> we have a problem.
+
+---
+
+# 71. Add metadata/context
+
+Include things such as:
+
+* data source,
+* currency/freshness,
+* refresh schedule.
+
+Otherwise users may assume yesterday's number is live data.
+
+---
+
+# 72. Prioritize alerts
+
+Not every abnormality deserves equal attention.
+
+If everything flashes red:
+
+> nothing is effectively prioritized.
+
+Important exceptions should stand out.
+
+---
+
+# 73. Business-user comments
+
+Context from users can explain events.
+
+Example:
+
+> "Sales drop caused by planned store closure."
+
+Without that comment, somebody may begin an unnecessary investigation.
+
+---
+
+# 74. Different levels of information
+
+The lecture suggests:
+
+* visual dashboard,
+* static report,
+* self-service cube.
+
+The principle is:
+
+> summary first, detail when needed.
+
+---
+
+# 75. Pick the correct visual
+
+Back to the central rule:
+
+> **Intent → chart**
+
+Not:
+
+> "I learned radar chart yesterday, therefore every dataset now deserves a radar chart."
+
+---
+
+# 76. Guided analytics
+
+The dashboard should help users move through analysis logically.
+
+For example:
+
+```text
+Revenue ↓
+   ↓
+Which region?
+   ↓
+Which product?
+   ↓
+Which customer segment?
+```
+
+The dashboard guides investigation.
+
+---
+
+# PART 21 — STORYTELLING
+
+Page 61 explicitly asks:
+
+> Why should storytelling be part of reporting and visualization? 
+
+Because a report should not simply display data.
+
+It should help the audience understand:
+
+> **What happened → Why it matters → What should happen next**
+
+---
+
+## Example
+
+Poor visualization approach:
+
+> "Here are eight charts."
+
+Viewer:
+
+> "...okay?"
+
+Storytelling approach:
+
+### Situation
+
+> Overall sales declined 12%.
+
+### Evidence
+
+> The decline is almost entirely concentrated in Product A.
+
+### Explanation
+
+> Product A stock-outs increased significantly in the northern region.
+
+### Action
+
+> Increase inventory allocation before next month.
+
+That's a story:
+
+> **context → finding → consequence/action**
+
+---
+
+# PART 22 — POSSIBLE SUBJECTIVE QUESTIONS
+
+For a full subjective exam, I'd prioritize these:
+
+1. **Define data visualization and explain its purpose.**
+2. **Explain how data visualization transforms raw data into meaningful information.**
+3. **Differentiate information visualization and visual analytics.**
+4. **Explain the process of effective visualization: context, visual choice, clutter, attention and storytelling.**
+5. **Discuss why the choice of chart depends on focus intention.**
+6. **Differentiate bar, line and pie charts and explain when each should be used.**
+7. **Recommend suitable visualizations for comparison, time, distribution, geography, performance and composition.**
+8. **Explain how scatterplots and heatmaps can identify relationships/correlations.**
+9. **Explain the use of choropleth, dot, bubble, connector and flow maps.**
+10. **Explain Waterfall charts and their use in financial data.**
+11. **Differentiate a line chart and a timeline.**
+12. **Explain why storytelling is important in visualization.**
+13. **Explain the purpose of a dashboard.**
+14. **Discuss the three information layers of dashboards.**
+15. **Discuss the ten data-readiness factors for analytics/dashboard use.**
+16. **Explain dashboard design best practices.**
+17. **Explain why many different visualization types exist.**
+18. **Given a case scenario, choose an appropriate chart and justify your choice.**
+19. **Discuss the evolution/history of data visualization.**
+20. **Explain how modern computing contributed to interactive and dynamic visualization.**
+
+---
+
+# PART 23 — POSSIBLE 10-MARK ANSWER
+
+### Question:
+
+**Explain how an appropriate data visualization should be selected.**
+
+A strong answer:
+
+> An appropriate visualization should be selected based on the context of the data and the focus intention of the analysis. The data analyst should first understand the business problem, audience and message that needs to be communicated. The analyst can then identify what relationship needs to be shown.
+>
+> For example, **bar or column charts** are suitable for comparing quantitative values across categories, while **line charts** are useful for showing trends over time. **Pie or donut charts** can show simple part-to-whole composition, whereas **scatterplots** can be used to examine relationships between two variables. **Choropleth or other geographic maps** are appropriate when the location of data is important, while **gauges or bullet charts** can compare current performance against targets.
+>
+> After selecting the chart, unnecessary visual clutter should be removed and important information should be emphasized so that the viewer can understand the main message quickly. Finally, the visualization should support storytelling by communicating the context, insight and possible action.
+>
+> Therefore, chart selection should be driven by the analytical question and communication objective rather than visual appearance alone.
+
+That's exactly what markers usually want: not just chart names but **reasoning**.
+
+---
+
+# PART 24 — SCENARIO PRACTICE
+
+### Scenario
+
+A retail manager wants to understand store performance. The dataset contains:
+
+* monthly revenue for 12 months,
+* revenue by product category,
+* market share by brand,
+* sales by Malaysian state,
+* advertising spend and sales,
+* actual sales against target.
+
+Choose suitable charts.
+
+### Answer
+
+**Monthly revenue**
+
+> **Line chart**, because the objective is to show trends over time.
+
+**Revenue by product category**
+
+> **Bar chart**, because quantitative values are being compared across categories.
+
+**Market share by brand**
+
+> **Pie/donut chart**, because the objective is to show part-to-whole composition.
+
+**Sales by Malaysian state**
+
+> **Choropleth map**, because differences across geographical areas need to be shown.
+
+**Advertising expenditure vs sales**
+
+> **Scatterplot**, because the objective is to examine the relationship/correlation between two numerical variables.
+
+**Actual sales vs target**
+
+> **Bullet chart**, because current performance needs to be evaluated against a target/KPI.
+
+That is exactly the kind of reasoning you should use in a scenario exam.
+
+---
+
+# PART 25 — ANOTHER POSSIBLE SCENARIO
+
+### Scenario
+
+A university wants a dashboard showing student performance.
+
+Requirements:
+
+* overall average CGPA,
+* CGPA by faculty,
+* CGPA trend for five semesters,
+* percentage of students in each academic-status category,
+* campuses on a map,
+* study hours vs CGPA.
+
+### Choices
+
+**Overall average CGPA**
+
+> Card / single KPI.
+
+**CGPA by faculty**
+
+> Bar chart.
+
+**CGPA over five semesters**
+
+> Line chart.
+
+**Academic-status composition**
+
+> Pie/donut or 100% stacked chart.
+
+**Campus locations**
+
+> Dot/bubble map depending on whether magnitude is included.
+
+**Study hours vs CGPA**
+
+> Scatterplot.
+
+Again:
+
+> one dataset can require multiple chart types because the **questions differ**.
+
+---
+
+# PART 26 — COMMON EXAM TRAPS
+
+## "Relationship" can mean different things
+
+The deck's page 32 calls composition **Relationship in data**, while page 48 uses correlation charts for relationships between variables.
+
+So in an exam, inspect the scenario.
+
+### If asking:
+
+> "What percentage of sales comes from each product?"
+
+That's:
+
+> **part-to-whole/composition**
+
+### If asking:
+
+> "Does advertising spending relate to sales?"
+
+That's:
+
+> **correlation**
+
+Don't treat those as the same relationship.
+
+---
+
+## Map vs chart
+
+Don't choose a map merely because the dataset happens to contain place names.
+
+Ask:
+
+> Is the geographic position itself important?
+
+Example:
+
+"Revenue by Malaysian state"
+
+Map may make sense if spatial differences matter.
+
+But:
+
+"Rank states from highest to lowest revenue"
+
+A bar chart may make comparison easier.
+
+The context determines the answer.
+
+---
+
+## Time ≠ automatically line chart
+
+If showing:
+
+> values changing over time
+
+→ line chart.
+
+If showing:
+
+> sequence of events
+
+→ timeline.
+
+If showing:
+
+> project tasks against dates
+
+→ Gantt chart.
+
+---
+
+## Pie chart ≠ universal percentage machine
+
+The lecture does present pie/donut for basic percentage composition.
+
+But conceptually its purpose is:
+
+> part-to-whole.
+
+So don't use it for unrelated comparisons just because values happen to be percentages.
+
+---
+
+## Dashboard ≠ decoration
+
+A dashboard should support:
+
+> monitoring → analysis → management/action.
+
+If a visual doesn't help users understand or act, its presence should be questioned.
+
+---
+
+# PART 27 — HOW TOPIC 4 CONNECTS WITH TOPICS 1–3
+
+This is the full story so far:
+
+```text
+TOPIC 1
+What is Big Data?
+↓
+Volume, Velocity, Variety, Veracity, Value
+↓
+
+TOPIC 2
+How do we handle the challenges?
+↓
+Data + Process + Management
+↓
+
+TOPIC 3
+How do we structure data and learn from it?
+↓
+Data Modelling + Machine Learning
+↓
+
+TOPIC 4
+How do humans understand the result?
+↓
+Visualization
+↓
+Chart Selection
+↓
+Dashboard
+↓
+Storytelling
+↓
+Decision
+↓
+ACTION
+```
+
+So Topic 4 completes an important loop.
+
+The objective isn't:
+
+> Big Data.
+
+Nor even:
+
+> Machine Learning.
+
+The actual goal is:
+
+> **better understanding and better decisions.**
+
+---
+
+# Final exam memory sheet
+
+If you remember nothing else, remember this.
+
+## DATA VISUALIZATION
+
+> **Visual representation used to explore, make sense of and communicate data.**
+
+---
+
+## GOOD VISUALIZATION PROCESS
+
+> **Context → Effective visual → Remove clutter → Focus attention → Tell story**
+
+---
+
+## CHART SELECTION
+
+Ask:
+
+> **What do I want to show?**
+
+### Comparison
+
+> **Bar / Column**
+
+### Time
+
+> **Line**
+
+### Part-to-whole
+
+> **Pie / Donut / Treemap / 100% stacked**
+
+### Correlation
+
+> **Scatterplot / Heatmap**
+
+### Distribution
+
+> **Histogram / Boxplot**
+
+### Geography
+
+> **Choropleth / Dot / Bubble / Flow map**
+
+### Performance vs target
+
+> **Gauge / Bullet**
+
+### Project schedule
+
+> **Gantt**
+
+### Sequential gains/losses
+
+> **Waterfall**
+
+### Process stages
+
+> **Funnel**
+
+---
+
+# INFORMATION VISUALIZATION VS VISUAL ANALYTICS
+
+> **Information visualization:** What happened / what is happening?
+
+> **Visual analytics:** Why / what may happen?
+
+---
+
+# DASHBOARD
+
+Purpose:
+
+> important information quickly and at a glance.
+
+### Three layers
+
+> **Monitoring → What is happening?**
+
+> **Analysis → Why?**
+
+> **Management → What should we do?**
+
+---
+
+# DATA READINESS
+
+Remember the logic:
+
+### Trustworthy?
+
+* reliability
+* accuracy
+* consistency
+* validity
+
+### Usable?
+
+* accessibility
+* richness
+* granularity
+* relevancy
+
+### Appropriate and protected?
+
+* currency/timeliness
+* security/privacy
+
+---
+
+# THE MOST IMPORTANT SENTENCE IN TOPIC 4
+
+> **The correct visualization is determined by the question you are trying to answer, not by which chart looks most impressive.**
+
+For a subjective paper, the **highest-value material** is therefore pages 25–49 and 53–55: **data visualization vs visual analytics, focus intention, chart selection and justification, dashboard layers, data readiness, and dashboard best practices**. The history section is useful for broader explanation questions, but the chart-selection portion gives much more room for scenario-based "recommend and justify" questions. 
+
+
+</details>
+
+
+<details>
+<summary><strong>Topic 5 — Big Data Analytics Application</strong></summary>
+Absolutely. Topic 5 is where the course stops talking mainly about **what Big Data is** and starts asking:
+
+> **How do we actually use Big Data in real projects, and how do we manage the entire analytics process from business problem to deployment?**
+
+This chapter has three big blocks:
+
+1. **Applications of Big Data Analytics**
+2. **Hadoop + MapReduce**
+3. **Data mining methodologies: KDD, CRISP-DM, SEMMA**
+
+For a full subjective exam, the most valuable part is not memorizing random industry examples. It is understanding the **workflow**: why Big Data is useful, how Hadoop processes it, and how CRISP-DM/KDD/SEMMA structure the work. 
+
+## 1. The whole chapter in one story
+
+Imagine Shopee has billions of records:
+
+* customer searches,
+* purchases,
+* payments,
+* seller activity,
+* delivery data,
+* reviews,
+* app logs.
+
+Shopee wants to answer:
+
+> Which customers are likely to stop buying?
+
+or:
+
+> Which products should we recommend?
+
+or:
+
+> Which transactions may be fraudulent?
+
+The challenge is not merely:
+
+> "We have data."
+
+They need three things:
+
+### 1. A useful business problem
+
+For example:
+
+> reduce customer churn.
+
+### 2. Technology capable of processing huge data
+
+For example:
+
+> Hadoop + MapReduce.
+
+### 3. A proper methodology
+
+For example:
+
+> CRISP-DM.
+
+So the entire chapter can be represented as:
+
+```text
+BUSINESS PROBLEM
+      ↓
+BIG DATA
+      ↓
+HADOOP / PROCESSING
+      ↓
+DATA MINING / MACHINE LEARNING
+      ↓
+METHODOLOGY
+CRISP-DM / KDD / SEMMA
+      ↓
+MODEL / INSIGHT
+      ↓
+DEPLOYMENT
+      ↓
+BUSINESS VALUE
+```
+
+That is the chapter.
+
+---
+
+# PART 1 — WHY BIG DATA ANALYTICS MATTERS
+
+## 2. Big Data + computing power
+
+Page 2 makes a simple argument:
+
+> Data volume is exploding, but at the same time computing power, memory and storage capacity are also increasing while cost declines. 
+
+In the past, organizations often said:
+
+> "We have too much data."
+
+Now the attitude becomes:
+
+> "Give me the data so I can train models and extract useful predictions."
+
+That change is important.
+
+---
+
+## 3. The transition
+
+Previously:
+
+> Data overload = problem.
+
+Now:
+
+> Data + machine learning + computing power = opportunity.
+
+Because computers can:
+
+* learn from large datasets,
+* detect patterns,
+* generate predictions.
+
+The key sentence from the lecture is essentially:
+
+> **It is increasingly about predicting from data.**
+
+---
+
+# PART 2 — TRADITIONAL ANALYTICS VS BIG DATA ANALYTICS
+
+Page 3 gives a direct comparison. 
+
+## Traditional Analytics / BI
+
+Focuses more on:
+
+* descriptive analytics,
+* diagnostic analytics.
+
+Uses:
+
+* limited datasets,
+* cleansed data,
+* simpler models.
+
+Supports questions such as:
+
+> What happened?
+
+> Why did it happen?
+
+---
+
+## Big Data Analytics
+
+Focuses more strongly on:
+
+* predictive analytics,
+* data science.
+
+Uses:
+
+* large-scale datasets,
+* more types of data,
+* raw data,
+* more complex models.
+
+The slide also contrasts traditional causation-oriented questions with correlation and discovery of new insights.
+
+---
+
+# Intuitive comparison
+
+Imagine a retailer.
+
+### Traditional analytics
+
+> Sales dropped 15% last month.
+
+Then:
+
+> The decline came mostly from Region A.
+
+Useful.
+
+But mostly historical.
+
+### Big Data analytics
+
+Now combine:
+
+* transaction history,
+* website clicks,
+* search activity,
+* reviews,
+* location,
+* customer behavior.
+
+Then predict:
+
+> Customer X has a 78% probability of leaving next month.
+
+Now management can intervene before the event.
+
+---
+
+# Subjective comparison
+
+| Traditional Analytics        | Big Data Analytics               |
+| ---------------------------- | -------------------------------- |
+| Descriptive/diagnostic focus | Predictive/data science focus    |
+| Smaller/limited datasets     | Large-scale datasets             |
+| Mostly cleansed data         | Can involve raw data             |
+| Simpler models               | More complex models              |
+| Explains past/current        | Generates new insight/prediction |
+
+---
+
+# PART 3 — FOUR TYPES OF ANALYTICS
+
+Page 4 repeats the four analytics types from Topic 1:
+
+> **Descriptive → Diagnostic → Predictive → Prescriptive** 
+
+The diagram also shows:
+
+> difficulty increases
+> value generally increases
+
+as you move toward prescriptive analytics.
+
+---
+
+## 4. Descriptive
+
+> **What happened?**
+
+Example:
+
+> Customer churn was 12%.
+
+---
+
+## 5. Diagnostic
+
+> **Why did it happen?**
+
+Example:
+
+> Churn increased because delivery complaints rose.
+
+---
+
+## 6. Predictive
+
+> **What will happen?**
+
+Example:
+
+> Churn is forecast to rise to 15%.
+
+---
+
+## 7. Prescriptive
+
+> **How can we make a desired outcome happen?**
+
+Example:
+
+> Offer free delivery to high-risk customers to reduce churn.
+
+---
+
+# PART 4 — COMMON BIG DATA PROBLEMS
+
+Page 5 lists ten common problems. 
+
+You do not need to write a dissertation on each one, but you should understand what they mean.
+
+---
+
+## 8. Modelling true risk
+
+Use data to estimate actual risk.
+
+Examples:
+
+* credit default,
+* insurance claims,
+* fraud,
+* disease risk.
+
+---
+
+## 9. Customer churn analysis
+
+Identify customers likely to leave.
+
+Example:
+
+A telecommunications provider examines:
+
+* billing,
+* complaints,
+* usage,
+* customer service,
+
+to predict churn.
+
+---
+
+## 10. Recommendation engine
+
+Recommend items based on customer or user behavior.
+
+Examples:
+
+* products,
+* movies,
+* music,
+* content.
+
+---
+
+## 11. Ad targeting
+
+Select advertisements based on:
+
+* user behavior,
+* interests,
+* demographics,
+* activity.
+
+---
+
+## 12. PoS transaction analysis
+
+PoS = Point of Sale.
+
+Analyze purchases to identify:
+
+* demand,
+* buying patterns,
+* product relationships.
+
+---
+
+## 13. Network data to predict failure
+
+Analyze system/network data to predict:
+
+> hardware/network failure before it occurs.
+
+Connect this to predictive maintenance.
+
+---
+
+## 14. Threat analysis
+
+Analyze patterns indicating:
+
+* cyberattack,
+* fraud,
+* malicious behavior.
+
+---
+
+## 15. Trade surveillance
+
+Monitor financial trading for:
+
+* abnormal behavior,
+* manipulation,
+* unusual transactions.
+
+---
+
+## 16. Search quality
+
+Improve:
+
+> relevance and accuracy of search results.
+
+---
+
+## 17. Data sandbox
+
+A sandbox is a controlled environment where analysts can experiment with data and models without affecting production systems.
+
+At lecture level, remember:
+
+> **safe experimentation environment.**
+
+---
+
+# PART 5 — INDUSTRIES USING BIG DATA
+
+Page 6 gives several industries and applications. 
+
+You do not need to memorize every bullet. Understand the theme.
+
+---
+
+## Retail
+
+Applications:
+
+* CRM/customer scoring,
+* store siting and layout,
+* fraud detection,
+* supply-chain optimization.
+
+---
+
+## Financial services
+
+* algorithmic trading,
+* risk analysis,
+* fraud detection,
+* portfolio analysis.
+
+---
+
+## Manufacturing
+
+* product research,
+* engineering analytics,
+* process/quality analysis,
+* distribution optimization.
+
+---
+
+## Government
+
+* governance,
+* counter-terrorism,
+* econometrics,
+* health informatics.
+
+---
+
+## Advertising & PR
+
+* demand signaling,
+* ad targeting,
+* sentiment analysis,
+* customer acquisition.
+
+---
+
+## Telecommunications
+
+* network optimization,
+* customer scoring,
+* churn prevention,
+* fraud prevention.
+
+---
+
+## Energy
+
+* smart grid,
+* exploration.
+
+---
+
+## Healthcare
+
+* pharmacogenomics,
+* bioinformatics,
+* pharmaceutical research,
+* clinical outcome research.
+
+---
+
+# Exam trick
+
+If given a scenario, don't merely say:
+
+> "Big Data is used."
+
+Explain:
+
+> **what data is analyzed → what analytics is performed → what business outcome is achieved.**
+
+Example:
+
+> In telecommunications, usage and complaint data can be analyzed using predictive models to identify customers likely to churn. The company can then target retention offers to high-risk customers.
+
+---
+
+# PART 6 — COVID-19 BIG DATA APPLICATIONS
+
+Page 7 is useful because it shows one domain using Big Data for many different purposes. 
+
+The slide groups applications roughly into:
+
+* Diagnosis
+* Estimate/Predict Risk Score
+* Healthcare Decision Making
+* Pharmaceutical
+
+and shows data sources such as:
+
+* social media data,
+* ED/ICU records,
+* travel data,
+* mobile/sensor data,
+* patient medical characteristics,
+* hospital resource records.
+
+---
+
+# 18. Diagnosis
+
+Big Data can support:
+
+* presymptomatic detection,
+* case detection,
+* symptom tracking,
+* monitoring discharged patients.
+
+---
+
+# 19. Risk prediction
+
+Can help determine:
+
+* care level,
+* patient priority,
+* epidemic spread,
+* infectious locations,
+* contact tracing.
+
+---
+
+# 20. Healthcare decision-making
+
+Can help estimate:
+
+* care requirements,
+* medical resources,
+* healthcare staffing needs,
+* quarantine needs.
+
+---
+
+# 21. Pharmaceutical use
+
+Can support:
+
+* faster discovery,
+* clinical trials,
+* targeting patient groups,
+* risk management.
+
+---
+
+# Intuitive lesson
+
+One Big Data system can combine:
+
+> patient + hospital + mobility + sensor + social data
+
+to support multiple layers of decision-making.
+
+That's the whole point of Big Data **variety** becoming useful instead of merely inconvenient.
+
+---
+
+# PART 7 — HADOOP
+
+Now the chapter becomes technical.
+
+## 22. What is Hadoop?
+
+The lecture defines Hadoop as:
+
+> an open-source framework for large-scale data storage and processing that works with commodity hardware. 
+
+It can process:
+
+* structured data,
+* semi-structured data,
+* unstructured data.
+
+It can act as:
+
+* ETL engine,
+* analytics engine.
+
+And for analysis it uses the:
+
+> **MapReduce framework.**
+
+---
+
+# Intuition
+
+Instead of buying one massive computer:
+
+> split the work across many ordinary machines.
+
+Suppose you have:
+
+> 100 TB of sales data.
+
+Rather than:
+
+```text
+One machine
+↓
+process everything
+```
+
+Hadoop enables a cluster:
+
+```text
+Node A → part 1
+Node B → part 2
+Node C → part 3
+Node D → part 4
+```
+
+Work can happen in parallel.
+
+This connects directly back to Topic 2:
+
+> volume challenge → distributed processing.
+
+---
+
+# PART 8 — MAPREDUCE
+
+This is one of the highest-priority exam sections.
+
+## 23. What is MapReduce?
+
+Page 10 says MapReduce is:
+
+> a scalable and reliable batch-processing framework based on divide-and-conquer. 
+
+It processes large datasets in parallel across clusters of commodity hardware.
+
+The idea:
+
+> **Big problem → smaller problems → process separately → combine results.**
+
+---
+
+# The MapReduce flow
+
+The lecture gives:
+
+### Map tasks
+
+1. Map
+2. Combine — optional
+3. Partition
+
+### Reduce tasks
+
+4. Shuffle and Sort
+5. Reduce
+
+The easiest memory:
+
+> **MAP → COMBINE → PARTITION → SHUFFLE/SORT → REDUCE**
+
+---
+
+# PART 9 — MAP STAGE
+
+## 24. Map
+
+The dataset is divided into smaller splits.
+
+Each record becomes a:
+
+> key-value pair.
+
+Page 11 notes:
+
+* key often represents record position,
+* value contains the actual record. 
+
+Then the mapper produces new key-value pairs based on what we want to calculate.
+
+---
+
+# Example
+
+Input sales:
+
+```text
+Chai, 3
+Sauce, 5
+Tofu, 8
+Chai, 9
+```
+
+Map output:
+
+```text
+(Chai, 3)
+(Sauce, 5)
+(Tofu, 8)
+(Chai, 9)
+```
+
+If the goal is:
+
+> total quantity by product,
+
+then product becomes the key.
+
+---
+
+# PART 10 — COMBINE STAGE
+
+## 25. Combine
+
+The combiner performs:
+
+> local grouping or summarization on the same node as the mapper.
+
+Page 11 describes it as essentially a reducer-like function operating locally. 
+
+Example:
+
+Mapper produces:
+
+```text
+Chai, 3
+Chai, 9
+Tofu, 8
+```
+
+Combiner may output:
+
+```text
+Chai, 12
+Tofu, 8
+```
+
+### Why?
+
+Less data needs to travel across the network later.
+
+### Important
+
+> Combine is optional.
+
+---
+
+# PART 11 — PARTITION
+
+## 26. Partition
+
+The purpose is to determine:
+
+> which reducer receives which key.
+
+All records with the same key must end up with the same reducer. 
+
+For example:
+
+```text
+Chai → Reducer 1
+Sauce → Reducer 2
+Tofu → Reducer 1
+```
+
+The exact distribution may vary, but:
+
+> **same key → same reducer**
+
+is the key rule.
+
+---
+
+# PART 12 — SHUFFLE AND SORT
+
+## 27. Shuffle
+
+The output from partitioners is copied across the network to reducer nodes.
+
+The lecture calls this:
+
+> shuffling. 
+
+---
+
+## 28. Sort
+
+Values with the same key are grouped.
+
+Example:
+
+Before:
+
+```text
+Chai, 12
+Tofu, 9
+Chai, 7
+Sauce, 5
+Tofu, 6
+```
+
+After shuffle/sort:
+
+```text
+Chai → [12, 7]
+Sauce → [5]
+Tofu → [9, 6]
+```
+
+Now the reducer can easily process one key at a time.
+
+---
+
+# PART 13 — REDUCE
+
+## 29. Reduce
+
+The reducer applies the final logic.
+
+Example:
+
+```text
+Chai → [12,7]
+```
+
+Reducer:
+
+> 12 + 7 = 19
+
+Output:
+
+```text
+Chai, 19
+```
+
+Similarly:
+
+```text
+Sauce, 14
+Tofu, 15
+```
+
+Page 14 describes Reduce as the final stage where the list of values associated with each key is processed. 
+
+---
+
+# PART 14 — THE SIMPLE MAPREDUCE EXAMPLE
+
+Page 15 is worth understanding almost perfectly because it can easily become a subjective process question. 
+
+The lecture example uses:
+
+> `sales.txt`
+
+and calculates total quantities for products.
+
+The flow:
+
+### Step 1
+
+Input file is split.
+
+### Step 2
+
+Separate map tasks run on different nodes in parallel.
+
+### Step 3
+
+Each mapper extracts:
+
+> product = key
+> quantity = value.
+
+### Step 4
+
+Combiner performs local summation.
+
+### Step 5
+
+Since only one reducer is used in the example, partitioning is not necessary.
+
+### Step 6
+
+Map outputs are moved to the reducer node through shuffle.
+
+### Step 7
+
+Sort groups identical products.
+
+### Step 8
+
+Reduce sums all product quantities.
+
+Final output:
+
+```text
+Chai  = 19
+Sauce = 14
+Tofu  = 15
+```
+
+---
+
+# Intuitive analogy
+
+Imagine a lecturer wants to count exam answers from 1,000 students.
+
+Instead of one person checking all papers:
+
+### Map
+
+Give 250 papers each to four assistants.
+
+### Combine
+
+Each assistant locally counts answers.
+
+### Partition
+
+Decide which final checker handles which answer/category.
+
+### Shuffle & Sort
+
+Bring all counts for the same category together.
+
+### Reduce
+
+Add them into one final total.
+
+That's MapReduce.
+
+---
+
+# PART 15 — DATA MINING PROCESS METHODOLOGIES
+
+Page 19 gives three major frameworks:
+
+1. **KDD**
+2. **CRISP-DM**
+3. **SEMMA** 
+
+These frameworks answer:
+
+> **How should a data mining project be organized systematically?**
+
+Without a framework, teams can easily jump straight to:
+
+> "Let's train a model!"
+
+before asking:
+
+> what problem are we solving?
+
+A classic technical hobby masquerading as a business project.
+
+---
+
+# PART 16 — KDD
+
+## 30. What is KDD?
+
+KDD =
+
+> **Knowledge Discovery in Databases**
+
+The lecture's KDD diagram on page 20 shows:
+
+```text
+Data
+↓
+Selection
+↓
+Target Data
+↓
+Pre-processing
+↓
+Preprocessed Data
+↓
+Transformation
+↓
+Transformed Data
+↓
+Data Mining
+↓
+Patterns
+↓
+Interpretation/Evaluation
+↓
+Knowledge
+```
+
+That is the important sequence. 
+
+---
+
+# 31. Selection
+
+Choose the:
+
+* relevant data,
+* relevant variables,
+* correct samples
+
+from potentially many heterogeneous sources.
+
+### Question answered
+
+> What data do we actually need?
+
+---
+
+# 32. Pre-processing
+
+Clean real-world data.
+
+Problems may include:
+
+* missing values,
+* noise,
+* errors,
+* outliers,
+* inconsistency.
+
+### Objective
+
+> avoid unreliable mining results.
+
+---
+
+# 33. Transformation
+
+Transform or consolidate data into a suitable form for mining.
+
+Can include:
+
+> useful feature creation.
+
+### Question
+
+> How should the data be represented?
+
+---
+
+# 34. Data Mining
+
+Apply:
+
+> machine-learning algorithms
+
+to extract useful patterns.
+
+---
+
+# 35. Interpretation / Evaluation
+
+Make the discovered patterns:
+
+* understandable,
+* useful.
+
+May involve:
+
+* summarization,
+* visualization.
+
+Ultimately:
+
+> patterns → knowledge.
+
+---
+
+# KDD memory
+
+> **Select → Clean → Transform → Mine → Understand**
+
+---
+
+# PART 17 — CRISP-DM
+
+This is probably the single most important section in Topic 5.
+
+CRISP-DM =
+
+> **Cross-Industry Standard Process for Data Mining**
+
+The lecture gives six phases: 
+
+1. Business Understanding
+2. Data Understanding
+3. Data Preparation
+4. Modeling
+5. Evaluation
+6. Deployment
+
+### Memory
+
+> **Business → Data → Prepare → Model → Evaluate → Deploy**
+
+---
+
+# 36. Phase 1 — Business Understanding
+
+Ask:
+
+> **What problem are we solving?**
+
+The lecture says this stage focuses on:
+
+* business objectives,
+* requirements,
+* expectations,
+* defining the data mining problem,
+* planning the project.
+
+Possible tasks include:
+
+* determining objectives,
+* assessing situation,
+* determining data mining goals,
+* project planning. 
+
+---
+
+# Example
+
+Shopee problem:
+
+> Reduce customer churn by 10%.
+
+Translate into data-mining goal:
+
+> Predict which customers are likely to stop purchasing in the next 30 days.
+
+That's the transition:
+
+> business problem → analytical problem.
+
+---
+
+# 37. Phase 2 — Data Understanding
+
+Now ask:
+
+> **What data do we actually have?**
+
+Activities include:
+
+* initial data collection,
+* describing data,
+* exploring data,
+* checking quality,
+* identifying data gaps,
+* generating first hypotheses. 
+
+### Example
+
+For churn:
+
+Available:
+
+* purchase frequency,
+* complaints,
+* app usage,
+* membership duration.
+
+Then discover:
+
+> 15% of complaint data is missing.
+
+That is Data Understanding.
+
+---
+
+# 38. Phase 3 — Data Preparation
+
+Now make the data ready for modelling.
+
+Tasks include:
+
+* selection,
+* cleaning,
+* construction,
+* transformation,
+* merging,
+* wrangling,
+* missing-value treatment,
+* feature creation. 
+
+### Example
+
+Raw:
+
+```text
+Last purchase date = 2026-07-20
+```
+
+Create feature:
+
+```text
+Days since last purchase = 20
+```
+
+That's feature construction.
+
+---
+
+# Important exam point
+
+Page 23 says:
+
+> Business Understanding + Data Understanding + Data Preparation account for roughly **85% of total project time** in the slide. 
+
+Whether that percentage is universally true isn't the point.
+
+For this exam, the lesson is:
+
+> **Most effort occurs before model building.**
+
+Because real-world data work is mostly preparing reality for the algorithm rather than dramatically pressing "Train Model."
+
+---
+
+# 39. Phase 4 — Modeling
+
+Now:
+
+> select and apply suitable modelling techniques.
+
+The lecture mentions:
+
+* selecting modelling technique,
+* generating test design,
+* building models,
+* calibrating/tuning parameters,
+* assessing model performance. 
+
+There may be multiple possible algorithms for the same problem.
+
+Example:
+
+Churn prediction could compare:
+
+* logistic regression,
+* random forest,
+* other classifiers.
+
+---
+
+# 40. Phase 5 — Evaluation
+
+This is where students often make a mistake.
+
+Evaluation is **not only**:
+
+> "Is model accuracy high?"
+
+The lecture emphasizes:
+
+> Does the model properly achieve the **business objectives**? 
+
+That is crucial.
+
+A model could be technically excellent but commercially useless.
+
+Example:
+
+Model accuracy = 99%.
+
+Amazing.
+
+But if it only identifies churners after they've already left:
+
+> useless for retention.
+
+So evaluation checks:
+
+* model results,
+* business success criteria,
+* process,
+* whether important business issues were missed.
+
+---
+
+# 41. Phase 6 — Deployment
+
+The model now needs to be used.
+
+Deployment may be:
+
+* simple report,
+* software component,
+* repeatable mining process.
+
+The lecture stresses:
+
+> model creation is generally not the end. 
+
+The knowledge must reach users in a form they can actually act on.
+
+Example:
+
+Instead of leaving churn predictions in a notebook:
+
+> integrate the model into CRM so retention teams see high-risk customers.
+
+That's deployment.
+
+---
+
+# PART 18 — CRISP-DM IS ITERATIVE
+
+This is extremely important.
+
+The diagrams on pages 22 and 26 contain backward arrows.
+
+Meaning:
+
+> CRISP-DM is not rigidly linear. 
+
+You may go:
+
+```text
+Modeling
+↓
+discover bad data
+↓
+back to Data Preparation
+```
+
+or:
+
+```text
+Data Understanding
+↓
+discover business objective unclear
+↓
+back to Business Understanding
+```
+
+So don't write:
+
+> "Each phase is completed exactly once in order."
+
+That's wrong according to the diagrams.
+
+---
+
+# Intuitive explanation
+
+Imagine cooking.
+
+You taste the sauce.
+
+Too salty.
+
+You don't say:
+
+> "Unfortunately, seasoning phase was Phase 3 and we're currently at Phase 5, so civilization forbids us to return."
+
+You go back and fix it.
+
+CRISP-DM works similarly.
+
+---
+
+# PART 19 — WHY BUSINESS UNDERSTANDING MATTERS
+
+Suppose management asks:
+
+> "Build an AI system."
+
+That's not a useful objective.
+
+Ask:
+
+* What decision?
+* What outcome?
+* Who uses it?
+* How is success measured?
+
+Better:
+
+> "Identify customers with a high probability of churn so retention staff can intervene before cancellation."
+
+Now:
+
+* target is clear,
+* data requirement becomes clearer,
+* model choice becomes clearer,
+* evaluation metric becomes clearer,
+* deployment becomes clearer.
+
+This is why CRISP-DM begins with business understanding.
+
+---
+
+# PART 20 — SEMMA
+
+SEMMA stands for:
+
+> **Sample → Explore → Modify → Model → Assess** 
+
+Pages 36–37 define each stage.
+
+---
+
+# 42. Sample
+
+Select:
+
+> a representative subset from a large dataset.
+
+Purpose:
+
+> build models more efficiently.
+
+---
+
+# 43. Explore
+
+Understand the data.
+
+Activities include:
+
+* univariate analysis,
+* multivariate analysis,
+* visualization,
+* understanding distributions,
+* relationships.
+
+### Univariate
+
+Study one variable.
+
+Example:
+
+> income distribution.
+
+### Multivariate
+
+Study relationships between variables.
+
+Example:
+
+> income vs spending vs age.
+
+---
+
+# 44. Modify
+
+Prepare the variables.
+
+Includes:
+
+* cleaning,
+* feature creation,
+* transformation.
+
+Result:
+
+> clean dataset ready for modelling.
+
+---
+
+# 45. Model
+
+Apply:
+
+* modelling,
+* data mining techniques
+
+to the preprocessed data.
+
+Compare performance against desired outcomes.
+
+---
+
+# 46. Assess
+
+Evaluate model performance using:
+
+> test data not used for training.
+
+Check:
+
+* reliability,
+* usefulness.
+
+---
+
+# SEMMA memory
+
+> **Sample → See → Shape → Model → Measure**
+
+Not the official wording, obviously, but an easier memory pattern.
+
+---
+
+# PART 21 — KDD VS CRISP-DM VS SEMMA
+
+Page 39 shows the three side-by-side. 
+
+The important difference is their emphasis.
+
+---
+
+## KDD
+
+Sequence focuses strongly on:
+
+> transforming raw data into knowledge.
+
+```text
+Selection
+Preprocessing
+Transformation
+Data Mining
+Evaluation
+```
+
+---
+
+## CRISP-DM
+
+Broader business-oriented lifecycle:
+
+```text
+Business Understanding
+Data Understanding
+Data Preparation
+Modeling
+Evaluation
+Deployment
+```
+
+---
+
+## SEMMA
+
+More modelling/data-analysis oriented:
+
+```text
+Sample
+Explore
+Modify
+Model
+Assess
+```
+
+---
+
+# High-level comparison
+
+| KDD                                  | CRISP-DM                             | SEMMA                          |
+| ------------------------------------ | ------------------------------------ | ------------------------------ |
+| Knowledge-discovery process          | Full data-mining project lifecycle   | Analytical/modelling workflow  |
+| Starts with data selection           | Starts with business understanding   | Starts with sampling           |
+| Ends with interpretation/evaluation  | Ends with deployment                 | Ends with assessment           |
+| Focus on turning data into knowledge | Strong business and deployment focus | Strong model-development focus |
+
+---
+
+# Critical distinction
+
+CRISP-DM explicitly includes:
+
+> **Business Understanding**
+> **Deployment**
+
+SEMMA does not have equivalent named stages in the lecture.
+
+That makes CRISP-DM broader from a business-project perspective.
+
+---
+
+# PART 22 — CANCER RESEARCH EXAMPLE
+
+Page 38 shows a data-mining workflow for cancer research. 
+
+Multiple cancer databases are:
+
+> combined
+
+Then:
+
+> preprocess data
+
+including:
+
+* cleaning,
+* selecting,
+* transforming.
+
+Then split into:
+
+> training and testing.
+
+Then different models are compared:
+
+* Artificial Neural Network,
+* Logistic Regression,
+* Random Forest.
+
+Finally performance is evaluated using things such as:
+
+* accuracy,
+* sensitivity,
+* specificity.
+
+Random Forest is also shown producing:
+
+> variable importance.
+
+---
+
+# What is the exam lesson?
+
+Not:
+
+> "Cancer uses Random Forest."
+
+The deeper lesson:
+
+> **A real analytics project often compares multiple models and selects them based on performance and usefulness rather than assuming one algorithm is automatically best.**
+
+That connects directly to CRISP-DM Modeling and Evaluation.
+
+---
+
+# PART 23 — POSSIBLE SUBJECTIVE QUESTIONS
+
+For Topic 5, I would prioritize these heavily:
+
+1. **Explain why Big Data analytics has become increasingly important.**
+2. **Differentiate traditional analytics and Big Data analytics.**
+3. **Explain the four types of analytics.**
+4. **Discuss common Big Data applications/problems.**
+5. **Explain how different industries apply Big Data analytics.**
+6. **Explain how Big Data can support healthcare/COVID-19 decision-making.**
+7. **Define Hadoop and explain its role in Big Data processing.**
+8. **Explain MapReduce and the divide-and-conquer principle.**
+9. **Explain the Map, Combine, Partition, Shuffle & Sort, and Reduce stages.**
+10. **Using an example, explain how MapReduce processes a large dataset.**
+11. **Explain the KDD process.**
+12. **Explain the CRISP-DM methodology.**
+13. **Explain why CRISP-DM is iterative.**
+14. **Explain the purpose of each CRISP-DM phase.**
+15. **Differentiate Data Understanding and Data Preparation.**
+16. **Differentiate Modeling and Evaluation.**
+17. **Explain the Deployment phase and why model creation is not the end of the project.**
+18. **Explain SEMMA and its five stages.**
+19. **Compare KDD, CRISP-DM and SEMMA.**
+20. **Given a scenario, map project activities to CRISP-DM stages.**
+
+---
+
+# PART 24 — POSSIBLE 10-MARK CRISP-DM ANSWER
+
+### Question
+
+**Explain the six phases of CRISP-DM.**
+
+A strong answer:
+
+> CRISP-DM is a structured methodology for conducting data-mining projects and consists of six major phases.
+>
+> **Business Understanding** identifies the project objectives and requirements from a business perspective and converts them into a data-mining problem and project plan.
+>
+> **Data Understanding** involves collecting, describing and exploring available data, checking data quality and identifying initial patterns or issues.
+>
+> **Data Preparation** creates the final dataset for modelling through activities such as data selection, cleaning, transformation, merging and feature construction.
+>
+> **Modeling** involves selecting suitable modelling techniques, training models and tuning their parameters.
+>
+> **Evaluation** determines whether the model performs satisfactorily and, importantly, whether it meets the original business objectives.
+>
+> **Deployment** places the results into practical use. This may involve producing a report, integrating the model into an application or implementing a repeatable data-mining process.
+>
+> CRISP-DM is iterative because findings in later phases may require returning to earlier phases, such as revisiting data preparation when problems are discovered during modelling.
+
+That's a complete answer.
+
+---
+
+# PART 25 — POSSIBLE MAPREDUCE QUESTION
+
+### Question
+
+**Explain how MapReduce processes large datasets.**
+
+A strong answer:
+
+> MapReduce is a batch-processing framework used to process large datasets in parallel across clusters of commodity hardware. It follows the divide-and-conquer principle by dividing a large problem into smaller tasks that can be processed independently.
+>
+> During the **Map stage**, the input dataset is divided into smaller splits, and mapper functions process the records to produce key-value pairs.
+>
+> The optional **Combine stage** performs local aggregation of mapper outputs, reducing the amount of data that must be transferred across the network.
+>
+> During **Partitioning**, key-value pairs are assigned to reducers while ensuring that all values associated with the same key are sent to the same reducer.
+>
+> During **Shuffle and Sort**, intermediate data is transferred to reducer nodes and values with the same key are grouped.
+>
+> Finally, the **Reduce stage** applies a user-defined function to each grouped key and its list of values to produce the final summarized output.
+>
+> For example, in a sales dataset, the product name can be used as the key and sales quantity as the value. The reducer can then sum all quantities for each product to produce total sales per product.
+
+That covers both process and example.
+
+---
+
+# PART 26 — POSSIBLE CRISP-DM SCENARIO
+
+### Scenario
+
+A telecom company wants to reduce customer churn.
+
+Activities:
+
+1. management defines target of reducing churn,
+2. analysts collect usage and complaint data,
+3. missing values are treated,
+4. several classification models are trained,
+5. models are compared based on predictive performance and business usefulness,
+6. the best model is integrated into CRM.
+
+### Map it
+
+**1 → Business Understanding**
+
+> Define objective.
+
+**2 → Data Understanding**
+
+> Collect/explore available data.
+
+**3 → Data Preparation**
+
+> Clean missing values.
+
+**4 → Modeling**
+
+> Train algorithms.
+
+**5 → Evaluation**
+
+> Check technical and business performance.
+
+**6 → Deployment**
+
+> Integrate model into CRM.
+
+That's almost certainly the kind of scenario logic that scores well.
+
+---
+
+# PART 27 — POSSIBLE FRAMEWORK COMPARISON
+
+### Question
+
+**Compare KDD, CRISP-DM and SEMMA.**
+
+A concise strong answer:
+
+> KDD, CRISP-DM and SEMMA are frameworks used to structure data-mining activities. KDD emphasizes the process of converting raw data into knowledge through selection, preprocessing, transformation, data mining and interpretation/evaluation. CRISP-DM provides a broader project lifecycle beginning with business understanding and ending with deployment, making it strongly oriented toward business objectives and practical implementation. SEMMA focuses more directly on model-development activities through sampling, exploration, modification, modelling and assessment. Therefore, although the three frameworks share preparation, modelling and evaluation concepts, CRISP-DM explicitly includes business understanding and deployment, while SEMMA begins with sampling and KDD emphasizes knowledge discovery.
+
+---
+
+# PART 28 — COMMON CONFUSIONS
+
+## Data Understanding ≠ Data Preparation
+
+### Data Understanding
+
+> Explore what you have.
+
+Questions:
+
+* What variables exist?
+* Is quality poor?
+* Are values missing?
+* What patterns appear?
+
+### Data Preparation
+
+> Fix and transform what you have.
+
+Tasks:
+
+* clean,
+* merge,
+* transform,
+* construct features.
+
+---
+
+## Modeling ≠ Evaluation
+
+### Modeling
+
+> Build model.
+
+### Evaluation
+
+> Decide whether it is good enough and actually solves the business problem.
+
+---
+
+## Hadoop ≠ MapReduce
+
+### Hadoop
+
+Broader framework/platform for:
+
+* storage,
+* processing.
+
+### MapReduce
+
+A:
+
+> processing framework/model used within Hadoop.
+
+---
+
+## Combine ≠ Reduce
+
+They may perform similar aggregation logic, but:
+
+### Combine
+
+> local aggregation before network transfer.
+
+### Reduce
+
+> final aggregation after shuffle and sort.
+
+And:
+
+> Combine is optional.
+
+---
+
+## KDD ≠ CRISP-DM
+
+Both are data-mining methodologies, but:
+
+> KDD emphasizes knowledge discovery.
+
+> CRISP-DM explicitly begins with business understanding and finishes with deployment.
+
+---
+
+# PART 29 — HOW TOPICS 1–5 CONNECT
+
+Now the whole course should start to feel less random:
+
+```text
+TOPIC 1
+Understanding Big Data
+↓
+What is it?
+5Vs
+Analytics types
+
+TOPIC 2
+Issues & Challenges
+↓
+What problems arise?
+Data
+Process
+Management
+
+TOPIC 3
+Modelling & Techniques
+↓
+How do we structure data?
+How does ML learn?
+
+TOPIC 4
+Visualization
+↓
+How do we communicate insight?
+
+TOPIC 5
+Applications
+↓
+How do we apply everything in real projects?
+Hadoop
+MapReduce
+KDD
+CRISP-DM
+SEMMA
+```
+
+Topic 5 is therefore the **implementation/application chapter**.
+
+---
+
+# Final exam memory sheet
+
+## TRADITIONAL vs BIG DATA ANALYTICS
+
+> **Traditional:** descriptive/diagnostic, smaller cleaned datasets.
+
+> **Big Data:** predictive/data science, larger/diverse/raw datasets.
+
+---
+
+## COMMON APPLICATIONS
+
+Think:
+
+> **risk, churn, recommend, ads, transaction, failure, threat, surveillance, search, sandbox**
+
+---
+
+# HADOOP
+
+> Open-source framework for large-scale storage + processing across commodity hardware.
+
+---
+
+# MAPREDUCE
+
+> **Divide-and-conquer batch processing**
+
+Flow:
+
+> **Map → Combine → Partition → Shuffle & Sort → Reduce**
+
+### Map
+
+Generate key-value pairs.
+
+### Combine
+
+Local summary.
+
+### Partition
+
+Send same keys to same reducer.
+
+### Shuffle & Sort
+
+Move + group keys.
+
+### Reduce
+
+Final aggregation.
+
+---
+
+# KDD
+
+> **Selection → Preprocessing → Transformation → Data Mining → Interpretation/Evaluation**
+
+Memory:
+
+> **Choose → Clean → Convert → Mine → Understand**
+
+---
+
+# CRISP-DM
+
+> **Business → Data → Prepare → Model → Evaluate → Deploy**
+
+1. Business Understanding
+2. Data Understanding
+3. Data Preparation
+4. Modeling
+5. Evaluation
+6. Deployment
+
+Most important insight:
+
+> **Model accuracy alone is not enough — the result must satisfy the business objective.**
+
+---
+
+# SEMMA
+
+> **Sample → Explore → Modify → Model → Assess**
+
+---
+
+# FRAMEWORK DIFFERENCE
+
+> **KDD = discover knowledge**
+
+> **CRISP-DM = manage the full business analytics project**
+
+> **SEMMA = develop and assess the analytical model**
+
+---
+
+# The single most important idea in Topic 5
+
+> **A successful Big Data project is not just about having large data or training an algorithm. It requires suitable processing technology, a structured methodology, evaluation against business objectives, and deployment so the result is actually used.**
+
+For a full subjective exam, I would place the heaviest priority on **MapReduce stages**, **CRISP-DM**, **KDD vs CRISP-DM vs SEMMA**, and **scenario application of CRISP-DM**. Those sections give the lecturer the easiest opportunities to ask “explain,” “compare,” “justify,” and “apply” questions. 
+
+
+</details>
+
+
+<details>
+<summary><strong>Topics 6 & 7 — Big Data Quality, Data Management & Data Governance</strong></summary>
+
+Absolutely. Topics 6 and 7 fit together much better than they first appear.
+
+Topic 6 asks:
+
+> **Can we trust the data?**
+
+Topic 7 asks:
+
+> **Who is responsible for making sure we can trust it, and how should the organization control it?**
+
+So the simplest mental model is:
+
+> **Data Quality = Is the data good?**
+> **Data Management = What do we do with the data?**
+> **Data Governance = Who decides the rules, responsibilities and controls?**
+
+This chapter is particularly suitable for a subjective exam because there are many distinctions, scenarios, calculations, and "explain why" questions. I'll keep the lecture itself as the source of truth while also pointing out a few places where the case-study slides use terminology slightly differently from the formal definitions earlier in the same deck. 
+
+# 1. The entire chapter as one story
+
+Imagine a hospital stores patient records.
+
+A patient's record says:
+
+```text
+Name: Ahmad
+Phone: [blank]
+DOB: 14/15/2004
+Blood type: A+
+Last updated: 2019
+```
+
+And another hospital system says:
+
+```text
+DOB: 15/04/2004
+Blood type: B+
+```
+
+Several problems appear immediately.
+
+Is something missing?
+
+> **Completeness**
+
+Does the date follow the allowed format?
+
+> **Validity**
+
+Is the recorded blood type actually correct?
+
+> **Accuracy**
+
+Do both hospital systems agree?
+
+> **Consistency**
+
+Was Ahmad accidentally entered twice?
+
+> **Uniqueness**
+
+Is the information current enough?
+
+> **Timeliness**
+
+That's **Topic 6: Data Quality**.
+
+But another question follows:
+
+> Who is supposed to fix this mess?
+
+Who defines what a valid DOB looks like?
+
+Who decides who may see medical information?
+
+Who approves access?
+
+Who stores and protects the records?
+
+Who is accountable when something goes wrong?
+
+That's **Topic 7: Data Management and Data Governance**.
+
+So the entire chapter flows like this:
+
+```text
+DATA EXISTS
+   ↓
+Can we TRUST it?
+   ↓
+DATA QUALITY
+   ↓
+Completeness
+Uniqueness
+Timeliness
+Validity
+Accuracy
+Consistency
+   ↓
+How is it handled?
+   ↓
+DATA MANAGEMENT
+   ↓
+Who decides rules and responsibility?
+   ↓
+DATA GOVERNANCE
+   ↓
+Ownership + Policies + Standards
+Security + Access + Accountability
+```
+
+---
+
+# PART I — TOPIC 6: DATA QUALITY
+
+## 2. Why does data quality matter?
+
+Earlier topics discussed Big Data's:
+
+* Volume
+* Variety
+* Velocity
+* Veracity
+* Value
+
+Topic 6 essentially zooms in on **Veracity**.
+
+Having 500 million records sounds impressive.
+
+Having 500 million **wrong records** merely means you've industrialized the production of bad decisions.
+
+The lecture describes data quality management as a set of practices used to maintain data quality and states that assessment should occur through the data lifecycle, including measuring and assessing data before preprocessing. 
+
+So:
+
+> **More data does not automatically mean better analytics. Better-quality data does.**
+
+---
+
+# 3. Six core Data Quality Dimensions
+
+This is almost certainly the highest-priority section of Topic 6.
+
+The lecture, using the DAMA framework, gives six dimensions:
+
+1. **Completeness**
+2. **Uniqueness**
+3. **Timeliness**
+4. **Validity**
+5. **Accuracy**
+6. **Consistency** 
+
+The easiest way to remember them isn't by memorizing six definitions.
+
+Ask six simple questions:
+
+| Dimension    | Question                  |
+| ------------ | ------------------------- |
+| Completeness | Is anything missing?      |
+| Uniqueness   | Is anything duplicated?   |
+| Timeliness   | Is it current/on time?    |
+| Validity     | Does it follow the rules? |
+| Accuracy     | Is it actually correct?   |
+| Consistency  | Does it agree everywhere? |
+
+If you understand those six questions, most subjective scenarios become surprisingly manageable.
+
+---
+
+# PART 2 — COMPLETENESS
+
+## 4. What is Completeness?
+
+The lecture defines completeness as:
+
+> the proportion of stored data relative to what would represent 100% complete data.
+
+In practical terms:
+
+> **Are the required values present?**
+
+It usually examines:
+
+* blank values,
+* NULL values,
+* empty strings,
+* missing records.
+
+---
+
+## Example
+
+Suppose a university requires an emergency phone number for 300 students.
+
+Only 294 have one.
+
+[
+Completeness = \frac{294}{300}\times100
+]
+
+[
+=98%
+]
+
+This is exactly the type of example used in the lecture. 
+
+### Formula
+
+[
+\text{Completeness} =
+\frac{\text{Populated required values}}
+{\text{Potential required values}}
+\times100
+]
+
+---
+
+# 5. Critical exam distinction
+
+A field can be:
+
+> **complete but wrong.**
+
+Example:
+
+```text
+Emergency phone:
+999999999999999
+```
+
+The field isn't empty.
+
+Therefore it may satisfy:
+
+> completeness.
+
+But it might fail:
+
+* validity,
+* accuracy.
+
+This distinction is extremely important.
+
+### Therefore:
+
+> **Completeness asks whether something is there, not whether what is there is correct.**
+
+---
+
+# PART 3 — UNIQUENESS
+
+## 6. What is Uniqueness?
+
+The lecture defines uniqueness as:
+
+> no thing should be recorded more than once based on how that thing is identified. 
+
+Simple question:
+
+> **Have we accidentally represented one real thing multiple times?**
+
+---
+
+## Example
+
+Real students:
+
+> 500
+
+Database records:
+
+> 520
+
+Some students may have duplicate entries, such as:
+
+```text
+Fred Smith
+Freddy Smith
+```
+
+despite being the same person.
+
+The lecture calculates:
+
+[
+Uniqueness = \frac{500}{520}\times100
+]
+
+[
+=96.2%
+]
+
+### Formula from the lecture
+
+[
+\text{Uniqueness} =
+\frac{\text{Number of real-world things}}
+{\text{Number of records describing different things}}
+\times100
+]
+
+---
+
+# 7. Why duplicate records are dangerous
+
+Suppose a supermarket has one customer:
+
+> Ahmad.
+
+But the system stores:
+
+```text
+Ahmad Rahman
+A. Rahman
+Ahmad bin Rahman
+```
+
+The business may conclude:
+
+> Three customers.
+
+Then:
+
+* customer counts become wrong,
+* segmentation becomes wrong,
+* recommendation models become distorted,
+* reports become wrong.
+
+The system has successfully counted one human three times. An ambitious achievement, but not a useful one.
+
+---
+
+# PART 4 — TIMELINESS
+
+## 8. What is Timeliness?
+
+Timeliness asks:
+
+> **Does the data represent reality from the required point in time?**
+
+The lecture measures this through:
+
+> time difference. 
+
+---
+
+## Example
+
+A student changes their emergency number on:
+
+> June 1
+
+The database is updated on:
+
+> June 4
+
+Delay:
+
+[
+4 June - 1 June = 3\ days
+]
+
+If the business rule requires changes within two days:
+
+> the record fails the timeliness requirement.
+
+---
+
+# Why does this matter?
+
+Imagine a delivery application.
+
+Customer moves house today.
+
+Database still contains the previous address.
+
+The old address could be:
+
+* perfectly formatted,
+* complete,
+* internally consistent,
+
+but useless because it is outdated.
+
+So:
+
+> **Good data must not only be right. It must be right at the time it is needed.**
+
+---
+
+# PART 5 — VALIDITY
+
+## 9. What is Validity?
+
+This is one of the most frequently confused dimensions.
+
+The lecture formally defines validity as:
+
+> data conforming to the syntax — **format, type and range** — defined for it. 
+
+Simple question:
+
+> **Does the value obey the rules?**
+
+---
+
+# 10. Validity examples
+
+Suppose age must be:
+
+```text
+numeric
+between 4 and 11
+```
+
+Then:
+
+```text
+8
+```
+
+is valid.
+
+But:
+
+```text
+N/A
+```
+
+is invalid because the type is wrong.
+
+And:
+
+```text
+74
+```
+
+is invalid because the range is wrong.
+
+---
+
+## Another example
+
+Suppose student ID must follow:
+
+```text
+ABC123
+```
+
+Meaning:
+
+> three letters + three numbers.
+
+Then:
+
+```text
+XYZ205
+```
+
+may be valid.
+
+But:
+
+```text
+X20
+```
+
+fails the format.
+
+---
+
+# 11. Validity does NOT necessarily mean accuracy
+
+This distinction is gold for subjective exams.
+
+Suppose someone's age is really:
+
+> 18.
+
+The database says:
+
+> 19.
+
+If the permitted age range is:
+
+> 0–120,
+
+then 19 is:
+
+> **valid**
+
+but:
+
+> **inaccurate**
+
+because it doesn't match reality.
+
+Therefore:
+
+> **Validity = follows rules**
+
+> **Accuracy = matches reality**
+
+---
+
+# PART 6 — ACCURACY
+
+## 12. What is Accuracy?
+
+The lecture formally defines accuracy as:
+
+> the degree to which data correctly describes the real-world object or event it represents. 
+
+Simple question:
+
+> **Is this actually true?**
+
+---
+
+## Example
+
+Real DOB:
+
+> 8 September 2005.
+
+Database records:
+
+> 9 August 2005.
+
+The value could still:
+
+* be populated,
+* follow a valid date format,
+
+but represent the wrong real-world date.
+
+Therefore:
+
+> inaccurate.
+
+---
+
+# 13. Accuracy formula
+
+The lecture gives the general idea:
+
+[
+Accuracy =
+\frac{\text{Accurate entries}}
+{\text{Total assessed entries}}
+\times100
+]
+
+For example:
+
+900 entries are checked.
+
+855 match a trustworthy reference.
+
+[
+Accuracy =
+\frac{855}{900}\times100=95%
+]
+
+---
+
+# PART 7 — CONSISTENCY
+
+## 14. What is Consistency?
+
+Consistency means:
+
+> absence of differences when comparing two or more representations of the same thing.
+
+Simple question:
+
+> **Do different places agree?**
+
+---
+
+## Example
+
+Student System A:
+
+```text
+DOB = 07/02/2004
+```
+
+Student System B:
+
+```text
+DOB = 07/02/2004
+```
+
+Consistent.
+
+But if System B says:
+
+```text
+DOB = 08/02/2004
+```
+
+there is a consistency issue.
+
+---
+
+# 15. Extremely important distinction
+
+Two systems can agree with each other and still both be wrong.
+
+Example:
+
+Reality:
+
+> DOB = 2004
+
+System A:
+
+> DOB = 2005
+
+System B:
+
+> DOB = 2005
+
+The systems are:
+
+> **consistent**
+
+but:
+
+> **inaccurate**
+
+This is exactly why data quality dimensions must not be treated as synonyms.
+
+---
+
+# PART 8 — THE SIX DIMENSIONS TOGETHER
+
+Imagine a Shopee customer record:
+
+```text
+Customer ID: 10455
+Name: Ammar
+Phone: [blank]
+Age: 250
+Address: Old address
+```
+
+and the same person appears twice.
+
+Let's diagnose it.
+
+### Phone blank
+
+> Completeness problem.
+
+### Age = 250
+
+If allowed age is 0–120:
+
+> Validity problem.
+
+### Address is old
+
+> Timeliness problem.
+
+Potentially also:
+
+> Accuracy problem.
+
+### Customer appears twice
+
+> Uniqueness problem.
+
+### Another database contains a different age/address
+
+> Consistency problem.
+
+Now you understand Topic 6.
+
+---
+
+# PART 9 — HOW THE DIMENSIONS INTERACT
+
+One record can pass one quality dimension and fail another.
+
+| Situation                       | Result                    |
+| ------------------------------- | ------------------------- |
+| Field contains wrong value      | Complete but inaccurate   |
+| Wrong value follows format      | Valid but inaccurate      |
+| Same wrong value in two systems | Consistent but inaccurate |
+| Correct value entered too late  | Accurate but untimely     |
+| Correct records duplicated      | Accurate but not unique   |
+
+This table is very valuable for subjective scenario questions.
+
+---
+
+# PART 10 — DATA QUALITY ASSESSMENT
+
+The lecture's Data Quality Assessment Plan places quality within a wider ecosystem including:
+
+* Data Management Strategy
+* Data Governance
+* Data Quality
+* Data Operations
+* Platform & Architecture
+* Supporting Processes. 
+
+The point is:
+
+> Data quality is not just a one-off Excel cleaning exercise.
+
+It needs:
+
+* strategy,
+* governance,
+* rules,
+* architecture,
+* operations,
+* monitoring.
+
+---
+
+# PART 11 — ASSESSMENT, CONTINUOUS AND DISCRETE MEASUREMENT
+
+The glossary distinguishes several ideas.
+
+## Assessment
+
+Quality is checked using:
+
+* an algorithm,
+* trusted reference,
+* secondary research,
+* rules.
+
+Example:
+
+> Is postcode valid according to an approved source?
+
+---
+
+## Continuous measurement
+
+Values are checked repeatedly because they can change.
+
+Examples:
+
+* age,
+* weight,
+* height.
+
+---
+
+## Discrete measurement
+
+Checks relatively fixed facts.
+
+Examples from the lecture include:
+
+* date of birth,
+* birthplace.
+
+The main intuition:
+
+> some quality aspects must be monitored over time, while others are evaluated as fixed conditions.
+
+---
+
+# PART 12 — THE XYZ CASE STUDY
+
+This part is quite examinable because lecturers love giving actual numbers and asking you to interpret them.
+
+The case-study dataset contains:
+
+* **29,497 rows**
+* **43 columns**
+* **1,268,371 cells**. 
+
+---
+
+# 16. Completeness findings
+
+The lecture reports:
+
+> **Overall completeness = 97.39%**
+
+with:
+
+* 1,235,248 cells containing data,
+* 33,123 cells containing no data.
+
+Some columns had lower completeness, including:
+
+* `SLOPE_GEO_LEN` = 88.48%
+* `LIDAR_PR` = 66.24%
+* `LIDAR_RISK_RANK` = 66.24%
+* `Geopig_Strain` ≈ 66.7%. 
+
+### Important lesson
+
+97.39% sounds excellent.
+
+But an overall percentage can hide problems.
+
+Suppose your most important prediction variable is only:
+
+> 66% complete.
+
+Then the dataset may still cause serious modelling problems.
+
+So:
+
+> **Always inspect important columns, not just an overall average.**
+
+---
+
+# 17. Uniqueness findings
+
+The lecture reports:
+
+* **49.92% unique data**
+* **50.08% duplicated data**
+
+and therefore identifies:
+
+> a data uniqueness issue. 
+
+This is significant.
+
+Roughly half of the records being duplicated is not the sort of thing one fixes by changing the chart color.
+
+---
+
+# 18. Timeliness in the case study
+
+The slide states that the dataset did **not contain a data sampling date**, so timeliness was not calculated, while the slide displays:
+
+> "No Issue Found."
+
+For a subjective answer, word this carefully:
+
+> The lecture case study did not calculate timeliness because sampling-date information was unavailable.
+
+That follows the explanation on the slide more precisely than claiming that the dataset was proven timely.
+
+---
+
+# 19. Validity in the case study
+
+The lecture examines allowed/range values for variables.
+
+Examples include:
+
+```text
+Erosion = 0 or 1
+WaterSeepage = 0 or 1
+SlopeHeight = 0–150
+FlowAccu_Score = 0, 2, 5, 10
+```
+
+and so forth.
+
+This demonstrates:
+
+> **Validity = check values against permitted rules, types, categories or ranges.**
+
+---
+
+# 20. Accuracy in the case study
+
+The case-study slide describes values lying within threshold ranges as accurate and reports:
+
+> "No Issue Found."
+
+However, earlier DAMA definitions in the lecture distinguish:
+
+> **Validity = format/type/range**
+
+from:
+
+> **Accuracy = correspondence to real-world truth.**
+
+For a definition question, use the formal six-dimension definitions from pages 4–12. For a question specifically asking what the **case study concluded**, reproduce the case-study conclusion.
+
+That avoids blending two slightly different uses of the terminology.
+
+---
+
+# PART 13 — HOW TO ANSWER A DATA QUALITY SCENARIO
+
+Suppose the examiner gives:
+
+> A hospital has 10,000 patient records. 500 have missing emergency contacts, 400 patients have duplicate records, some birth dates use impossible values such as 40/15/2002, two systems contain different blood types for the same patients, and address changes sometimes take 10 days to update.
+
+Do not dump six definitions.
+
+Map each fact.
+
+### Missing emergency contact
+
+> **Completeness**
+
+### Duplicate patient records
+
+> **Uniqueness**
+
+### Impossible birth dates
+
+> **Validity**
+
+### Different blood types across systems
+
+> **Consistency**
+
+### Address updates taking too long
+
+> **Timeliness**
+
+If blood types fail to match actual medical records:
+
+> **Accuracy**
+
+Then explain the consequence.
+
+That's a much stronger subjective answer.
+
+---
+
+# PART II — TOPIC 7: DATA MANAGEMENT & GOVERNANCE
+
+# 21. First distinguish Data Management and Data Governance
+
+This is probably the most important Topic 7 distinction.
+
+The lecture defines **Data Management** as:
+
+> a business capability that safeguards data and information resources and optimizes their value chain to support business.
+
+It presents **Data Governance** as:
+
+> a **sub-capability of Data Management** focused on establishing the governance framework and coordinating other data-management activities. 
+
+That relationship matters.
+
+```text
+DATA MANAGEMENT
+┌──────────────────────────────┐
+│                              │
+│       DATA GOVERNANCE        │
+│                              │
+└──────────────────────────────┘
+```
+
+So according to these lecture slides:
+
+> **Data Management is broader.**
+
+> **Data Governance sits within it.**
+
+---
+
+# 22. Intuitive difference
+
+Imagine running a university library.
+
+### Governance says:
+
+* who may borrow restricted books,
+* who owns the records,
+* what rules apply,
+* how long records must be retained,
+* who approves access.
+
+### Management performs the work:
+
+* store the books/data,
+* update records,
+* archive records,
+* integrate systems,
+* back up data.
+
+Therefore:
+
+> **Governance = decide/control**
+
+> **Management = execute/manage**
+
+---
+
+# 23. A useful sentence for the exam
+
+> Data governance establishes authority, policies, standards and accountability over data, while data management performs the operational activities required to store, integrate, protect, maintain and use the data.
+
+Very reusable.
+
+---
+
+# PART 14 — WHAT IS DATA GOVERNANCE?
+
+The lecture defines Data Governance as:
+
+> policies and procedures adopted to manage data within an organization.
+
+It also describes governance as:
+
+> exercising authority and control through planning, monitoring and enforcement over the management of data assets. 
+
+So governance isn't simply:
+
+> "Protect data."
+
+It establishes:
+
+* rules,
+* responsibilities,
+* decision rights,
+* ownership,
+* access,
+* standards.
+
+---
+
+# PART 15 — GOALS OF DATA GOVERNANCE
+
+The lecture gives several goals.
+
+Data Governance seeks to:
+
+1. define, approve and communicate data strategies, policies, standards, architecture, procedures and metrics;
+2. track and enforce regulatory compliance;
+3. sponsor and oversee data-management projects and services;
+4. manage and resolve data-related issues;
+5. understand and promote the value of data assets. 
+
+Don't memorize that as five dead bullets.
+
+Think:
+
+> **Rules → Compliance → Oversight → Fix issues → Create value**
+
+---
+
+# PART 16 — WHY GOVERNANCE MATTERS
+
+The lecture gives several business benefits. 
+
+Governance can:
+
+* protect against cyberattacks and data breaches,
+* reduce data-management cost,
+* increase ROI from analytics,
+* distribute responsibility beyond the IT team,
+* clarify ownership,
+* define how data should be handled.
+
+---
+
+# 24. The deeper reason
+
+Suppose a company asks:
+
+> "Who owns the customer database?"
+
+Marketing:
+
+> "Not us."
+
+Finance:
+
+> "Probably IT."
+
+IT:
+
+> "We only host it."
+
+Legal:
+
+> "Why can 700 employees download it?"
+
+Nobody knows who:
+
+* owns it,
+* approves changes,
+* defines meaning,
+* controls access.
+
+That is a governance failure.
+
+The lecture repeatedly emphasizes:
+
+> ownership + accountability + access control.
+
+---
+
+# PART 17 — DATA SILOS
+
+The slide contrasts good governance with **data silos**.
+
+A data silo occurs when departments hold isolated datasets with limited integration or shared responsibility.
+
+Example:
+
+```text
+Sales DB
+     ✕
+Finance DB
+     ✕
+Customer Service DB
+```
+
+Each department has its own version of:
+
+> "customer."
+
+Potential outcomes:
+
+* conflicting records,
+* duplication,
+* poor integration,
+* unclear responsibility.
+
+Governance tries to move toward:
+
+```text
+My data
+Your data
+     ↓
+OUR DATA
+```
+
+with clear ownership and stewardship.
+
+---
+
+# PART 18 — DATA OWNERSHIP
+
+The lecture asks questions such as:
+
+* Who owns a data object?
+* Does ownership change when data flows between systems?
+* Who can access what?
+* What security measures protect privacy?
+* Is the data compliant with regulations?
+* Which sources are approved? 
+
+This is the core governance mentality:
+
+> **Every important data asset should have somebody accountable for it.**
+
+Otherwise, when something breaks, the organization's workflow becomes the ancient corporate technique of locating somebody else to blame.
+
+---
+
+# PART 19 — THE GOVERNANCE ROLES
+
+You need these roles very clearly.
+
+The lecture discusses:
+
+* Data Governance Council
+* Data Owner
+* Data Steward
+* Data Custodian
+* Technology Steward. 
+
+The easiest memory is:
+
+> **Council = oversees**
+
+> **Owner = accountable**
+
+> **Steward = understands/maintains meaning**
+
+> **Custodian = stores/transports**
+
+> **Technology Steward = maintains technical environment**
+
+---
+
+# 25. Data Governance Council
+
+The lecture describes the Data Governance Council as:
+
+> the highest-tier data-governance organization in an enterprise.
+
+It can include:
+
+* senior managers,
+* data-management leadership,
+* CIO,
+* executive data stewards.
+
+Its role is essentially:
+
+> high-level oversight, direction and governance.
+
+---
+
+# 26. Data Owner
+
+The lecture says:
+
+> **Data Owner = accountable for the data asset, typically at executive level.**
+
+Responsibilities shown include:
+
+* defining quality requirements,
+* approving access and reuse,
+* establishing backup/recovery/archive requirements,
+* understanding regulatory issues,
+* prioritizing projects,
+* approving governance matters. 
+
+### Mental model
+
+> **Owner decides.**
+
+---
+
+# Example
+
+Customer database.
+
+Data Owner may decide:
+
+> Marketing can see customer segmentation data, but not unrestricted sensitive customer information.
+
+The owner has accountability.
+
+---
+
+# 27. Data Steward
+
+The lecture describes the Data Steward as responsible for:
+
+> data content, context and associated business rules.
+
+Responsibilities include:
+
+* issue tracking and resolution,
+* documenting definitions/business glossary,
+* proposing improvements,
+* supporting the Data Owner. 
+
+### Mental model
+
+> **Steward knows what the data means and keeps its business rules healthy.**
+
+---
+
+## Example
+
+Suppose the field is:
+
+```text
+Active Customer
+```
+
+What counts as "active"?
+
+Purchased within:
+
+* 30 days?
+* 90 days?
+* 12 months?
+
+The **Data Steward** helps maintain that definition.
+
+---
+
+# 28. Data Custodian
+
+The lecture describes the Data Custodian as responsible for:
+
+* data transport,
+* data storage,
+* implementation of business rules. 
+
+### Mental model
+
+> **Custodian handles the data technically.**
+
+---
+
+## Example
+
+Owner says:
+
+> Customer records must be backed up daily.
+
+Custodian ensures:
+
+> the backup is actually configured and maintained.
+
+---
+
+# 29. Technology Steward
+
+The lecture also shows Technology Stewards.
+
+Responsibilities include:
+
+* developing and maintaining applications supporting data processes,
+* technical documentation/metadata,
+* maintaining technology platforms,
+* security/backups/archiving,
+* technology improvements,
+* enterprise architecture alignment. 
+
+---
+
+# Role comparison
+
+| Role               | Core question                                            |
+| ------------------ | -------------------------------------------------------- |
+| Governance Council | What should the organization govern and prioritize?      |
+| Data Owner         | Who is accountable and who may use the data?             |
+| Data Steward       | What does the data mean and what rules apply?            |
+| Data Custodian     | How is the data stored, moved and technically protected? |
+| Technology Steward | What technology maintains/supports the data?             |
+
+---
+
+# PART 20 — VERY LIKELY ROLE SCENARIOS
+
+### Scenario
+
+A company decides customer records must be retained seven years.
+
+Who establishes/approves that business requirement?
+
+> Governance/Owner level.
+
+Who configures the storage/archive system?
+
+> Custodian/technical role.
+
+---
+
+### Scenario
+
+Two departments disagree on the definition of:
+
+> "active customer."
+
+Who should help maintain the official business definition?
+
+> Data Steward.
+
+---
+
+### Scenario
+
+An employee requests access to confidential data.
+
+Who ultimately has accountability for deciding permitted use?
+
+> Data Owner.
+
+---
+
+# PART 21 — BIG DATA MAKES GOVERNANCE HARDER
+
+Traditional governance is already tedious.
+
+Big Data helpfully adds:
+
+* huge amounts,
+* many formats,
+* high speed,
+* uncertain quality.
+
+The lecture maps governance problems to:
+
+> **Volume, Variety, Velocity and Veracity.** 
+
+---
+
+# 30. Volume challenge
+
+More data means:
+
+* more records,
+* more systems,
+* more things to classify/control,
+* greater reliance on automated/programmatic administration.
+
+You can't realistically have someone manually inspect 10 billion records.
+
+So governance needs automation.
+
+---
+
+# 31. Variety challenge
+
+Data may come from:
+
+* databases,
+* social media,
+* sensors,
+* files,
+* images,
+* logs,
+* external providers.
+
+Different:
+
+* structures,
+* sources,
+* semantics
+
+make integration and governance harder.
+
+---
+
+# 32. Velocity challenge
+
+The slide asks:
+
+> "Data is coming in so fast; how do we monitor it?"
+
+If data arrives continuously:
+
+> governance and quality controls may also need to operate rapidly.
+
+Waiting one month to check a real-time fraud stream rather misses the point.
+
+---
+
+# 33. Veracity challenge
+
+The lecture mentions:
+
+* sparse data,
+* incomplete data,
+* volatile data,
+* highly manufactured data,
+* difficulties certifying things such as sentiment analysis.
+
+Essentially:
+
+> How do you govern information when you're not even sure how trustworthy it is?
+
+---
+
+# PART 22 — ORGANIZATIONAL GOVERNANCE CHALLENGES
+
+The later slides identify four specific organizational challenges:
+
+1. **Lack of enterprise Data Management strategy**
+2. **Multiple disparate data sources**
+3. **Legacy data storage techniques**
+4. **Exploding data volume** 
+
+---
+
+# 34. Lack of strategy
+
+Without enterprise direction:
+
+different departments build:
+
+* different systems,
+* different rules,
+* different data definitions.
+
+You get fragmented, ad-hoc solutions.
+
+---
+
+# 35. Multiple disparate sources
+
+Important data may be scattered across:
+
+* structured databases,
+* raw files,
+* local drives,
+* unmanaged repositories.
+
+Governance becomes difficult because nobody has a complete view.
+
+---
+
+# 36. Legacy storage
+
+Older systems and absence of centralized repositories can make:
+
+* integration,
+* monitoring,
+* ownership,
+* control
+
+difficult.
+
+---
+
+# 37. Exploding data volume
+
+As volume increases:
+
+* storage grows,
+* integration becomes harder,
+* proprietary formats multiply,
+* sharing becomes harder.
+
+Again, this loops directly back to Topic 1's **Volume**.
+
+---
+
+# PART 23 — BIG DATA GOVERNANCE FRAMEWORK
+
+The lecture's Big Data Governance Framework brings together several areas including:
+
+* business architecture,
+* data architecture,
+* application,
+* technology,
+* business case,
+* security management,
+* data warehouse/BI,
+* database management,
+* master data,
+* documents/content,
+* metadata,
+* data quality,
+* data integration,
+* tools/repositories,
+* platform/architecture,
+* vision and mission. 
+
+Don't try to memorize the entire diagram box-by-box.
+
+The important insight is:
+
+> **Governance is not a single security policy.**
+
+It coordinates:
+
+```text
+BUSINESS
++
+DATA
++
+APPLICATIONS
++
+TECHNOLOGY
++
+QUALITY
++
+SECURITY
++
+METADATA
++
+OWNERSHIP
+```
+
+That's why governance is an organizational framework rather than one software product.
+
+---
+
+# PART 24 — HOW TO IMPLEMENT GOVERNANCE
+
+The lecture gives a very useful three-step model:
+
+### Step 1
+
+> **Conduct Data Maturity Model Assessment**
+
+Compare:
+
+> As-is vs To-be.
+
+### Step 2
+
+> **Conduct Gap Analysis**
+
+Identify:
+
+> Existing situation vs implications / desired situation.
+
+### Step 3
+
+> **Implementation Plan**
+
+Execute improvements through governance structures such as the Data Governance Council. 
+
+This is highly subjective-exam friendly.
+
+---
+
+# 38. Step 1 — Maturity Assessment
+
+Ask:
+
+> Where are we now?
+
+Example:
+
+Current situation:
+
+* no data owners,
+* no glossary,
+* inconsistent access,
+* duplicated customer records.
+
+Desired situation:
+
+* named owner,
+* common definitions,
+* controlled access,
+* quality rules.
+
+---
+
+# 39. Step 2 — Gap Analysis
+
+Now compare:
+
+```text
+CURRENT                  DESIRED
+No data owner     →      Data owner assigned
+Anyone accesses   →      Role-based access
+No quality rules  →      Quality standards
+```
+
+The difference is:
+
+> the **gap**.
+
+---
+
+# 40. Step 3 — Implementation Plan
+
+Now determine how to close those gaps.
+
+The lecture mentions activities/deliverables such as:
+
+* assessment checklist,
+* technical governance maturity roadmap,
+* approved guidelines,
+* deployment plan,
+* terms of reference,
+* implementation guidelines,
+* management-of-change plan. 
+
+The later implementation slide also emphasizes policies/frameworks/standards covering:
+
+* data quality,
+* transparency,
+* compliance/security,
+* architecture/integration,
+* management and business alignment. 
+
+---
+
+# PART 25 — DATA QUALITY vs MANAGEMENT vs GOVERNANCE
+
+This is perhaps the best final distinction to master.
+
+### Data Quality
+
+Asks:
+
+> **Can this data be trusted?**
+
+Example:
+
+> Customer birth dates are 95% accurate.
+
+---
+
+### Data Management
+
+Asks:
+
+> **How do we store, integrate, protect and maintain it?**
+
+Example:
+
+> Store customer records in the corporate database and create backups.
+
+---
+
+### Data Governance
+
+Asks:
+
+> **Who owns it, who may use it, and what rules apply?**
+
+Example:
+
+> Customer Data Owner approves access; retention policy = seven years.
+
+---
+
+# One analogy
+
+Think of a restaurant.
+
+### Data Quality
+
+> Is the food good?
+
+### Data Management
+
+> How is the food stored, prepared and delivered?
+
+### Governance
+
+> What food-safety rules exist, who is responsible, and who checks compliance?
+
+Different concepts, but they work together.
+
+---
+
+# PART 26 — GOVERNANCE AND SECURITY
+
+One major reason governance matters is security.
+
+The lecture emphasizes:
+
+* ownership,
+* access levels,
+* privacy,
+* protection against breaches.
+
+It uses examples of high-profile data-security incidents and cost-of-breach material to demonstrate that poor governance can create substantial business consequences. 
+
+The conceptual point is:
+
+> **Security is not only a firewall problem.**
+
+If nobody knows:
+
+* who owns data,
+* who may access it,
+* where it exists,
+* how long it should be kept,
+
+then even excellent technology has a rather unpleasant job.
+
+---
+
+# PART 27 — DATA GOVERNANCE AND TRUSTWORTHY AI
+
+The lecture later states:
+
+> **Data governance is the foundation of trustworthy AI.** 
+
+The intuitive reason is straightforward.
+
+AI depends on data.
+
+If training data is:
+
+* inaccurate,
+* undocumented,
+* uncontrolled,
+* inaccessible to the right people,
+* improperly accessed by the wrong people,
+
+then trustworthy AI becomes difficult.
+
+Governance provides things such as:
+
+* ownership,
+* traceability,
+* quality controls,
+* approved use,
+* responsibility.
+
+For the exam, don't overcomplicate this unless the question explicitly asks about AI.
+
+---
+
+# PART 28 — CONNECTION TO CRISP-DM
+
+Topic 5 taught CRISP-DM:
+
+```text
+Business Understanding
+↓
+Data Understanding
+↓
+Data Preparation
+↓
+Modeling
+↓
+Evaluation
+↓
+Deployment
+```
+
+Where does Topic 6 fit?
+
+During **Data Understanding**, ask:
+
+> Is the dataset usable?
+
+Then during **Data Preparation**, quality problems are:
+
+* cleaned,
+* corrected,
+* transformed.
+
+But quality isn't something you forget forever after cleaning once.
+
+Governance and quality management continue throughout the lifecycle.
+
+---
+
+# PART 29 — POSSIBLE SUBJECTIVE QUESTIONS
+
+These are the questions I would prepare hardest.
+
+1. **Define data quality and explain why it matters in Big Data analytics.**
+2. **Explain the six core dimensions of data quality.**
+3. **Differentiate completeness, validity and accuracy.**
+4. **Differentiate accuracy and consistency.**
+5. **Differentiate uniqueness and completeness.**
+6. **Explain timeliness and why it is business-dependent.**
+7. **Calculate completeness or uniqueness from a scenario.**
+8. **Given a case, identify the relevant data-quality dimensions and justify them.**
+9. **Discuss the findings of the XYZ data-quality case study.**
+10. **Define data management and data governance.**
+11. **Differentiate Data Management and Data Governance.**
+12. **Explain the goals and importance of Data Governance.**
+13. **Explain the role of data ownership.**
+14. **Differentiate Data Owner, Data Steward and Data Custodian.**
+15. **Explain the role of the Data Governance Council.**
+16. **Explain how governance can reduce data silos.**
+17. **Discuss the challenges of governing Big Data using Volume, Variety, Velocity and Veracity.**
+18. **Discuss organizational challenges in Big Data governance.**
+19. **Explain the three-step approach to implementing Data Governance.**
+20. **Given an organizational scenario, recommend governance roles and controls.**
+
+---
+
+# PART 30 — POSSIBLE 10-MARK DATA QUALITY ANSWER
+
+### Question
+
+**Explain the six dimensions of data quality with examples.**
+
+A strong answer:
+
+> Data quality can be assessed using six core dimensions: completeness, uniqueness, timeliness, validity, accuracy and consistency.
+>
+> **Completeness** refers to whether all required data has been recorded. For example, if 294 out of 300 required emergency contact numbers are populated, completeness is 98%.
+>
+> **Uniqueness** determines whether a real-world entity has been recorded more than once. Duplicate customer or student records indicate poor uniqueness.
+>
+> **Timeliness** evaluates whether data represents reality at the required point in time. For example, if an address change is submitted on Monday but entered into the system several days later, the delay may violate the required timeliness standard.
+>
+> **Validity** determines whether data follows defined rules for format, type or range. For example, an age of 150 may violate the valid range for a student.
+>
+> **Accuracy** refers to whether the recorded value correctly reflects the real-world object or event. A correctly formatted but incorrect date of birth would therefore be valid but inaccurate.
+>
+> **Consistency** evaluates whether different representations of the same data agree. For example, a student's date of birth should be identical in the registration system and student database.
+>
+> These dimensions should be evaluated separately because data can satisfy one dimension while failing another.
+
+That's a very strong answer.
+
+---
+
+# PART 31 — POSSIBLE DATA GOVERNANCE ANSWER
+
+### Question
+
+**Differentiate Data Management and Data Governance.**
+
+> Data Management is the broader business capability responsible for safeguarding and managing an organization's data and information resources. It includes operational activities such as storing, integrating, protecting and maintaining data.
+>
+> Data Governance is presented in the lecture as a sub-capability of Data Management. It focuses on establishing authority, policies, standards, ownership and accountability over data-management activities.
+>
+> For example, Data Governance may establish a policy that sensitive customer data can only be accessed by authorized employees, while Data Management implements the required databases, access mechanisms, storage and operational processes.
+>
+> Therefore, Data Governance determines the rules and decision rights, whereas Data Management executes and maintains the data-related activities.
+
+---
+
+# PART 32 — POSSIBLE ROLE QUESTION
+
+### Question
+
+**Explain the roles of Data Owner, Data Steward and Data Custodian.**
+
+> The **Data Owner** is accountable for the data asset and makes important decisions regarding quality requirements, access, use and governance.
+>
+> The **Data Steward** is responsible for the content, context and business rules of the data. The steward maintains definitions, supports issue resolution and helps ensure that data is properly understood and used.
+>
+> The **Data Custodian** is responsible for the technical handling of data, including transport, storage and implementation of business rules.
+>
+> Therefore, the Data Owner is primarily accountable, the Data Steward maintains the business meaning and quality of the data, and the Data Custodian handles the technical operation of the data.
+
+Very examinable.
+
+---
+
+# PART 33 — POSSIBLE SCENARIO QUESTION
+
+### Scenario
+
+A bank discovers that:
+
+* 8% of customer phone numbers are missing,
+* several customers have duplicate accounts,
+* two systems show different home addresses,
+* some account-opening dates use invalid formats,
+* customer details sometimes take three weeks to update,
+* nobody is officially accountable for customer data,
+* every employee can download the database.
+
+### Answer
+
+**Missing phone numbers**
+
+> Completeness issue.
+
+**Duplicate customers**
+
+> Uniqueness issue.
+
+**Different addresses in systems**
+
+> Consistency issue.
+
+**Invalid date formats**
+
+> Validity issue.
+
+**Slow updates**
+
+> Timeliness issue.
+
+**No accountable person**
+
+> Data Governance / ownership failure.
+
+**Everyone has access**
+
+> Governance, access-control and security problem.
+
+### Recommendation
+
+Assign a:
+
+> **Data Owner**
+
+to be accountable for customer data.
+
+Use:
+
+> **Data Stewards**
+
+to maintain definitions and quality rules.
+
+Use:
+
+> **Data Custodian/technology personnel**
+
+to implement secure storage and access controls.
+
+Then define:
+
+* access policies,
+* quality rules,
+* standards,
+* monitoring.
+
+That's how you turn definitions into an actual subjective answer.
+
+---
+
+# PART 34 — COMMON EXAM TRAPS
+
+### Completeness ≠ Accuracy
+
+A value can exist and still be wrong.
+
+> `Age = 900`
+
+Complete?
+
+> Yes.
+
+Accurate?
+
+> Almost certainly not.
+
+---
+
+### Validity ≠ Accuracy
+
+`Age = 25` may satisfy the allowed range.
+
+But if the person is 19:
+
+> valid but inaccurate.
+
+---
+
+### Consistency ≠ Accuracy
+
+Two systems may contain the same wrong value.
+
+> consistent but inaccurate.
+
+---
+
+### Missing sampling date ≠ proven timeliness
+
+In the lecture case study, timeliness wasn't calculated because the relevant date wasn't available.
+
+Don't turn:
+
+> "cannot assess"
+
+into:
+
+> "definitely timely."
+
+---
+
+### Data Management ≠ Data Governance
+
+> Management performs activities.
+
+> Governance establishes authority and rules around them.
+
+---
+
+### Data Owner ≠ Data Custodian
+
+> **Owner = accountable/approves.**
+
+> **Custodian = technical storage/transport.**
+
+---
+
+### Data Steward ≠ Owner
+
+> **Owner** carries ultimate accountability.
+
+> **Steward** maintains meaning, definitions and business rules.
+
+---
+
+### Governance ≠ only security
+
+Security is one element.
+
+Governance also deals with:
+
+* quality,
+* ownership,
+* standards,
+* compliance,
+* architecture,
+* access,
+* metadata,
+* responsibilities.
+
+---
+
+# PART 35 — HOW TOPICS 1–7 NOW CONNECT
+
+The whole course has actually formed a fairly clean pipeline:
+
+```text
+TOPIC 1
+UNDERSTANDING BIG DATA
+↓
+What is Big Data?
+5Vs
+↓
+
+TOPIC 2
+ISSUES & CHALLENGES
+↓
+What problems arise?
+Data / Process / Management
+↓
+
+TOPIC 3
+MODELLING & TECHNIQUES
+↓
+How do we structure data
+and learn from it?
+↓
+
+TOPIC 4
+DATA VISUALIZATION
+↓
+How do we communicate insight?
+↓
+
+TOPIC 5
+APPLICATION
+↓
+How do we run a real project?
+Hadoop / MapReduce / CRISP-DM
+↓
+
+TOPIC 6
+DATA QUALITY
+↓
+Can the data be trusted?
+↓
+
+TOPIC 7
+DATA MANAGEMENT & GOVERNANCE
+↓
+Who owns it?
+Who controls it?
+Who may access it?
+How is quality maintained?
+```
+
+So Topics 6 and 7 aren't some administrative appendix thrown in after the interesting machine-learning material.
+
+They answer a fairly devastating question:
+
+> **What good is a sophisticated model if the underlying data is wrong, duplicated, outdated or uncontrolled?**
+
+---
+
+# Final subjective-exam memory sheet
+
+## SIX DATA QUALITY DIMENSIONS
+
+### Completeness
+
+> **Missing?**
+
+[
+\frac{Populated}{Expected}\times100
+]
+
+### Uniqueness
+
+> **Duplicated?**
+
+[
+\frac{Real\ entities}{Records}\times100
+]
+
+### Timeliness
+
+> **Current/on time?**
+
+[
+Entered\ time - Event\ time
+]
+
+### Validity
+
+> **Follows rules?**
+
+Check:
+
+* format,
+* type,
+* range.
+
+### Accuracy
+
+> **Matches reality?**
+
+[
+\frac{Accurate}{Total}\times100
+]
+
+### Consistency
+
+> **Agrees across representations?**
+
+---
+
+# The easiest six-question memory
+
+> **Missing? → Completeness**
+
+> **Duplicated? → Uniqueness**
+
+> **Late? → Timeliness**
+
+> **Breaks rule? → Validity**
+
+> **Wrong in reality? → Accuracy**
+
+> **Doesn't agree elsewhere? → Consistency**
+
+---
+
+# DATA MANAGEMENT vs GOVERNANCE
+
+### Data Management
+
+> **Do the work.**
+
+Store, integrate, protect and maintain data.
+
+### Data Governance
+
+> **Set and control the rules.**
+
+Policies, standards, ownership, accountability and access.
+
+According to the lecture:
+
+> **Governance is a sub-capability of Data Management.** 
+
+---
+
+# GOVERNANCE ROLES
+
+> **Council → oversees**
+
+> **Owner → accountable**
+
+> **Steward → meaning/rules/content**
+
+> **Custodian → storage/transport**
+
+> **Technology Steward → technology**
+
+---
+
+# GOVERNANCE IMPLEMENTATION
+
+> **1. Maturity Assessment**
+
+Where are we?
+
+> **2. Gap Analysis**
+
+What are we missing?
+
+> **3. Implementation Plan**
+
+How do we fix it?
+
+---
+
+# BIG DATA GOVERNANCE CHALLENGES
+
+### 4Vs
+
+> **Volume → too much to govern manually**
+
+> **Variety → too many formats/sources**
+
+> **Velocity → too fast to monitor traditionally**
+
+> **Veracity → quality/trust uncertainty**
+
+### Organizational challenges
+
+* no enterprise DM strategy,
+* disparate data sources,
+* legacy storage,
+* exploding data volume. 
+
+---
+
+# The two sentences I would remember above everything else
+
+> **Data quality determines whether data can be trusted.**
+
+> **Data governance determines who is accountable for ensuring that it can be trusted and how it may be handled.**
+
+If you understand those two statements and can correctly distinguish the **six quality dimensions** and the **Owner–Steward–Custodian roles**, you already have the backbone needed to answer most subjective questions from Topics 6 and 7.
+
+</details>
