@@ -5753,6 +5753,13 @@ TOPIC 4: How do humans understand the result?  →  Visualization → Dashboard 
                     </div>
                 </div>
 
+                <figure class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-8">
+                    <div class="overflow-x-auto">
+                        <img src="assets/topic5/analytics-value-ladder-04.png" alt="Lecture diagram showing descriptive, diagnostic, predictive and prescriptive analytics increasing in difficulty and value" class="w-full min-w-[760px] h-auto rounded-lg" loading="lazy">
+                    </div>
+                    <figcaption class="mt-3 text-xs text-slate-500"><strong class="text-fuchsia-700">Lecture visual:</strong> progressing from information toward optimisation generally increases both analytical difficulty and potential decision value.</figcaption>
+                </figure>
+
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6">
                         <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><span class="mr-2 text-2xl">📱</span> Common Big Data Applications</h3>
@@ -5799,6 +5806,15 @@ TOPIC 4: How do humans understand the result?  →  Visualization → Dashboard 
                         </div>
                     </div>
                 </div>
+
+                <figure class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">How data sources support COVID-19 decisions</h3>
+                    <p class="text-sm text-slate-600 mb-4">The lecture connects varied medical-data sources to diagnosis, risk estimation, healthcare decisions and pharmaceutical work.</p>
+                    <div class="overflow-x-auto">
+                        <img src="assets/topic5/covid-analytics-map-07.png" alt="Lecture diagram mapping COVID-19 analytics applications and medical data sources" class="w-full min-w-[960px] h-auto rounded-lg" loading="lazy">
+                    </div>
+                    <figcaption class="mt-3 text-xs text-slate-500">The diagram makes the Topic 1 Variety link explicit: useful decisions depend on integrating social, clinical, travel, sensor and resource data.</figcaption>
+                </figure>
 
                 <div class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
                     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 mb-6">
@@ -5936,7 +5952,20 @@ TOPIC 4: How do humans understand the result?  →  Visualization → Dashboard 
                         </div>
                     </div>
                 </div>
-                <section class="mt-8 space-y-6"><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><article class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-900 mb-3">Hadoop ≠ MapReduce</h3><p class="text-sm text-emerald-900">Hadoop is the wider open-source framework for large-scale storage and processing on commodity hardware. MapReduce is its scalable, reliable <strong>batch-processing</strong> model using divide-and-conquer.</p></article><article class="bg-amber-50 border border-amber-100 rounded-2xl p-6"><h3 class="text-xl font-bold text-amber-900 mb-3">Key-value intuition</h3><p class="text-sm text-amber-900">A split is parsed into records. Map emits useful keys and values—for example, <code>Product A, 3</code>—so values for the same key can later be brought together and summarized.</p></article></div><div class="bg-white border border-slate-200 rounded-2xl p-6"><h3 class="text-xl font-bold text-slate-800 mb-4">Lecture sales example: product quantity totals</h3><div class="overflow-x-auto"><svg viewBox="0 0 760 160" class="w-full min-w-[620px] h-40 text-fuchsia-600" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="48" width="110" height="60" rx="10" fill="#fae8ff"/><text x="67" y="75" text-anchor="middle" fill="#701a75" stroke="none" font-size="13">sales.txt splits</text><text x="67" y="92" text-anchor="middle" fill="#701a75" stroke="none" font-size="12">A: 2 · B: 3</text><path d="M125 78H178m-12-8 12 8-12 8"/><rect x="180" y="48" width="110" height="60" rx="10" fill="#fdf4ff"/><text x="235" y="75" text-anchor="middle" fill="#701a75" stroke="none" font-size="13">Map</text><text x="235" y="92" text-anchor="middle" fill="#701a75" stroke="none" font-size="12">key-value pairs</text><path d="M293 78H346m-12-8 12 8-12 8"/><rect x="348" y="48" width="110" height="60" rx="10" fill="#fae8ff"/><text x="403" y="75" text-anchor="middle" fill="#701a75" stroke="none" font-size="13">Combine</text><text x="403" y="92" text-anchor="middle" fill="#701a75" stroke="none" font-size="12">local sums</text><path d="M461 78H514m-12-8 12 8-12 8"/><rect x="516" y="48" width="110" height="60" rx="10" fill="#fdf4ff"/><text x="571" y="75" text-anchor="middle" fill="#701a75" stroke="none" font-size="13">Shuffle &amp; sort</text><text x="571" y="92" text-anchor="middle" fill="#701a75" stroke="none" font-size="12">group keys</text><path d="M629 78H682m-12-8 12 8-12 8"/><rect x="684" y="48" width="64" height="60" rx="10" fill="#fae8ff"/><text x="716" y="75" text-anchor="middle" fill="#701a75" stroke="none" font-size="13">Reduce</text><text x="716" y="92" text-anchor="middle" fill="#701a75" stroke="none" font-size="12">totals</text></svg></div><p class="text-xs text-slate-500 mt-2">Partition routes the same key to the same reducer; combine is optional local aggregation before network transfer; reduce is the final aggregation after shuffle and sort.</p></div></section>
+                <section class="mt-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <article class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6"><h3 class="text-xl font-bold text-emerald-900 mb-3">Hadoop ≠ MapReduce</h3><p class="text-sm text-emerald-900">Hadoop is the wider open-source framework for large-scale storage and processing on commodity hardware. MapReduce is its scalable, reliable <strong>batch-processing</strong> model using divide-and-conquer.</p></article>
+                        <article class="bg-amber-50 border border-amber-100 rounded-2xl p-6"><h3 class="text-xl font-bold text-amber-900 mb-3">Key-value intuition</h3><p class="text-sm text-amber-900">A split is parsed into records. Map emits useful keys and values—for example, <code>Product A, 3</code>—so values for the same key can later be brought together and summarized.</p></article>
+                    </div>
+                    <figure class="bg-white border border-slate-200 rounded-2xl p-4 md:p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Lecture sales example: product quantity totals</h3>
+                        <div class="overflow-x-auto">
+                            <img src="assets/topic5/mapreduce-sales-flow-15.png" alt="Worked MapReduce sales example showing two input splits, map, combine, partition, shuffle and sort, and reduce" class="w-full min-w-[860px] h-auto rounded-lg" loading="lazy">
+                        </div>
+                        <figcaption class="text-xs text-slate-500 mt-3">The numbered lecture flow shows two mapper nodes working in parallel before Node C groups identical product keys and reduces them to <strong>Chai 19, Sauce 14, Tofu 15</strong>.</figcaption>
+                        <p class="text-xs text-slate-500 mt-2">Partition routes the same key to the same reducer; combine is optional local aggregation before network transfer; reduce is the final aggregation after shuffle and sort.</p>
+                    </figure>
+                </section>
             </section>
 
             <section id="sec-ch5-method" class="fade-in hidden">
@@ -6013,6 +6042,17 @@ TOPIC 4: How do humans understand the result?  →  Visualization → Dashboard 
                     </div>
                 </div>
 
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+                    <figure class="bg-white border border-blue-100 rounded-2xl p-4 md:p-5 shadow-sm">
+                        <img src="assets/topic5/kdd-process-20.png" alt="Lecture diagram showing KDD stages from data selection through preprocessing, transformation, data mining, interpretation and knowledge" class="w-full h-auto rounded-lg" loading="lazy">
+                        <figcaption class="mt-3 text-xs text-slate-500"><strong class="text-blue-700">KDD visual:</strong> each stage changes the data’s state until evaluated patterns become usable knowledge.</figcaption>
+                    </figure>
+                    <figure class="bg-white border border-rose-100 rounded-2xl p-4 md:p-5 shadow-sm">
+                        <img src="assets/topic5/semma-cycle-36.png" alt="Lecture diagram showing the five iterative SEMMA stages: Sample, Explore, Modify, Model and Assess" class="w-full h-auto rounded-lg" loading="lazy">
+                        <figcaption class="mt-3 text-xs text-slate-500"><strong class="text-rose-700">SEMMA visual:</strong> assessment can lead back into another modelling cycle rather than ending the work permanently.</figcaption>
+                    </figure>
+                </div>
+
                 <div class="bg-slate-900 rounded-xl shadow-xl p-8 border border-slate-800 text-white text-center mb-8">
                     <h3 class="text-xl font-bold mb-6 text-fuchsia-400">The Simplest Distinction</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -6031,12 +6071,38 @@ TOPIC 4: How do humans understand the result?  →  Visualization → Dashboard 
                     </div>
                 </div>
 
+                <figure class="bg-white border border-slate-200 rounded-2xl p-4 md:p-6 shadow-sm mb-8">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">The three frameworks side by side</h3>
+                    <p class="text-sm text-slate-600 mb-4">The lecture comparison exposes both the phase differences and the feedback loops that a memorised acronym can hide.</p>
+                    <div class="overflow-x-auto">
+                        <img src="assets/topic5/framework-comparison-39.png" alt="Lecture comparison of the KDD, CRISP-DM and SEMMA framework stages and feedback loops" class="w-full min-w-[860px] h-auto rounded-lg" loading="lazy">
+                    </div>
+                    <figcaption class="mt-3 text-xs text-slate-500">Use this visually, then state the exam distinction in words: knowledge discovery, end-to-end business delivery, and model-development focus.</figcaption>
+                </figure>
+
                 <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
                     <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center"><span class="mr-2 text-xl">🔬</span> Example: Cancer Research Pipeline</h3>
                     <p class="text-sm text-slate-600 mb-2">A typical data-mining pipeline combines data from several databases → preprocesses/cleans → divides into training/testing → applies models (neural networks, random forest) → compares performance.</p>
                     <p class="text-sm text-slate-600 italic border-l-4 border-slate-300 pl-3">Note: Data mining does not directly "cure cancer." It supports research. Biological validation, clinical trials, and medical expertise remain essential. A correlation is not a treatment.</p>
+                    <figure class="mt-5 max-w-2xl mx-auto">
+                        <img src="assets/topic5/cancer-research-pipeline-38.png" alt="Lecture cancer-research data-mining pipeline combining databases, preprocessing data, training several models and comparing test results" class="w-full h-auto rounded-lg border border-slate-100" loading="lazy">
+                        <figcaption class="mt-2 text-xs text-slate-500 text-center">Lecture exemplar: several algorithms are trained and tested so their accuracy, sensitivity, specificity and variable importance can be compared.</figcaption>
+                    </figure>
                 </div>
-                <section class="mt-8 space-y-6"><div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm"><article class="bg-blue-50 border border-blue-100 rounded-2xl p-5"><h3 class="font-bold text-blue-900">KDD</h3><p class="mt-2 text-blue-900">Selection → Pre-processing → Transformation → Data Mining → Interpretation/Evaluation. It emphasises turning raw data into knowledge.</p></article><article class="bg-fuchsia-50 border border-fuchsia-100 rounded-2xl p-5"><h3 class="font-bold text-fuchsia-900">CRISP-DM</h3><p class="mt-2 text-fuchsia-900">Business → Data → Prepare → Model → Evaluate → Deploy. It manages the full business analytics project.</p></article><article class="bg-amber-50 border border-amber-100 rounded-2xl p-5"><h3 class="font-bold text-amber-900">SEMMA</h3><p class="mt-2 text-amber-900">Sample → Explore → Modify → Model → Assess. It focuses on efficient model development and assessment.</p></article></div><div class="bg-white border border-slate-200 rounded-2xl p-6"><h3 class="text-xl font-bold text-slate-800 mb-4">CRISP-DM is iterative</h3><svg viewBox="0 0 720 130" class="w-full h-28 text-fuchsia-600" fill="none" stroke="currentColor" stroke-width="2"><path d="M40 65H650"/><path d="M630 45l22 20-22 20"/><g fill="#fae8ff" stroke="#c026d3"><circle cx="72" cy="65" r="30"/><circle cx="190" cy="65" r="30"/><circle cx="308" cy="65" r="30"/><circle cx="426" cy="65" r="30"/><circle cx="544" cy="65" r="30"/><circle cx="662" cy="65" r="30"/></g><g fill="#701a75" stroke="none" font-size="10" text-anchor="middle"><text x="72" y="62">Business</text><text x="190" y="62">Data</text><text x="308" y="62">Prepare</text><text x="426" y="62">Model</text><text x="544" y="62">Evaluate</text><text x="662" y="62">Deploy</text></g><path d="M575 111Q370 150 190 111"/><path d="M190 111l10-9m-10 9 12 5"/></svg><p class="text-sm text-slate-700 mt-3">Later findings can send a project back to data understanding or preparation. The lecture also highlights that Business Understanding, Data Understanding and Data Preparation can account for roughly 85% of project effort.</p></div><div class="bg-slate-900 text-white rounded-2xl p-6 text-sm"><strong class="text-fuchsia-300">Cancer-research lesson:</strong> methodology is not just a checklist—select useful data, prepare it, model patterns, assess reliability, and interpret results for a real decision.</div></section>
+                <section class="mt-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm">
+                        <article class="bg-blue-50 border border-blue-100 rounded-2xl p-5"><h3 class="font-bold text-blue-900">KDD</h3><p class="mt-2 text-blue-900">Selection → Pre-processing → Transformation → Data Mining → Interpretation/Evaluation. It emphasises turning raw data into knowledge.</p></article>
+                        <article class="bg-fuchsia-50 border border-fuchsia-100 rounded-2xl p-5"><h3 class="font-bold text-fuchsia-900">CRISP-DM</h3><p class="mt-2 text-fuchsia-900">Business → Data → Prepare → Model → Evaluate → Deploy. It manages the full business analytics project.</p></article>
+                        <article class="bg-amber-50 border border-amber-100 rounded-2xl p-5"><h3 class="font-bold text-amber-900">SEMMA</h3><p class="mt-2 text-amber-900">Sample → Explore → Modify → Model → Assess. It focuses on efficient model development and assessment.</p></article>
+                    </div>
+                    <figure class="bg-white border border-slate-200 rounded-2xl p-4 md:p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">CRISP-DM is iterative</h3>
+                        <p class="text-sm text-slate-600 mb-4">The lecture’s cycle shows the expected forward path in green and the possible returns to earlier phases in red.</p>
+                        <img src="assets/topic5/crisp-dm-cycle-22.png" alt="Lecture CRISP-DM cycle with six numbered stages and arrows returning to earlier stages" class="w-full max-w-3xl mx-auto h-auto rounded-lg" loading="lazy">
+                        <figcaption class="text-sm text-slate-700 mt-3">Later findings can send a project back to data understanding or preparation. The lecture also highlights that Business Understanding, Data Understanding and Data Preparation can account for roughly 85% of project effort.</figcaption>
+                    </figure>
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 text-sm"><strong class="text-fuchsia-300">Cancer-research lesson:</strong> methodology is not just a checklist—select useful data, prepare it, model patterns, assess reliability, and interpret results for a real decision.</div>
+                </section>
             </section>
 
             <section id="sec-ch5-exam" class="fade-in hidden">
